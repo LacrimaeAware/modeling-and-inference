@@ -54,6 +54,10 @@
       "sha256": "d2007fc09a5008c0fe40368f11af26f61fdae7dbbd361b82c4de283a871ca8d6"
     },
     {
+      "file": "cluster-agreement.csv",
+      "sha256": "0329459ae47fb90749cf171cb9778c8f6565764e80715bd2b9f3912d3846634d"
+    },
+    {
       "file": "color-alignment-runs.csv",
       "sha256": "79d8608acecd457c82d1c452432481d2dc0cae9b68e04bc534d331609d25557e"
     },
@@ -108,6 +112,10 @@
     {
       "file": "shape-transfer-alignment.csv",
       "sha256": "118078b172000b1250acb7530b0f4f078b3476c6acc6e1364d54072862e3dc08"
+    },
+    {
+      "file": "shortcut-flips.csv",
+      "sha256": "308fed6e29e206e1a8a8ee9ff8aa834bd061cd262cd44f4e4345d1e7413c54e2"
     }
   ]
 }

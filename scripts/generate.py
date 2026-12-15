@@ -141,6 +141,9 @@ def brightness_data():
         assert set(d['test_base_ids']).isdisjoint(d['training_direction_base_ids'])
         a=np.load(DATA/f'brightness-seed-{seed}.npz')
         assert np.allclose(a['ratio_target'],1.5*a['ratio_input'],atol=1e-7)
+        # Scale before converting to display pixels. These nine images are separate
+        # from the transfer test, for which only aggregate errors are available.
+        scaled = 1.5 * a['ratio_unchanged']
         samples=[]
         for i in range(3):
             paths={}
@@ -149,7 +152,11 @@ def brightness_data():
                 im=Image.fromarray(np.round(np.clip(a[key][i],0,1)*255).astype(np.uint8))
                 im.save(ASSETS/filename)
                 paths[key]=filename
+            paths['ratio_scaled'] = f'brightness-{seed}-{i}-ratio_scaled.png'
+            display = np.round(np.clip(scaled[i], 0, 1) * 255).astype(np.uint8)
+            Image.fromarray(display).save(ASSETS / paths['ratio_scaled'])
             samples.append({'base':d['test_base_ids'][i], 'images':paths,
+                            'scaledMse':float(np.mean((scaled[i]-a['ratio_target'][i])**2)),
                             'exampleMse':float(np.mean((a['ratio_prediction'][i]-a['ratio_target'][i])**2))})
         result.append({'seed':seed,'gain':d['ratio_gain'],'editedMse':d['ratio_decoded_mse'],
                        'unchangedMse':d['ratio_unedited_mse'], 'targetReconstructionMse':d['ratio_target_reconstruction_mse'],

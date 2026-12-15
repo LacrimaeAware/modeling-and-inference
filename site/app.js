@@ -48,13 +48,17 @@ function rates(data) {
     button.setAttribute('aria-pressed','false');
     draw();
   }
+  let startTime, phase;
   function frame(time) {
-    range.value = String(1.65*Math.sin(time/2300));
+    startTime ??= time;
+    range.value = String(2*Math.sin(phase + (time-startTime)/2800));
     draw(false);
     animation = requestAnimationFrame(frame);
   }
   button.addEventListener('click',()=>{
     if (animation !== null) { stop(); return; }
+    startTime = null;
+    phase = Math.asin(Number(range.value)/2);
     button.textContent = 'Ⅱ Pause';
     button.setAttribute('aria-pressed','true');
     $('#rate-verdict').textContent = 'As the rates change, the protein curves coincide and the mRNA concentration follows the transcription rate.';
@@ -111,14 +115,19 @@ function brightness(data) {
   let index=0, interval=null;
   function draw(){
     const d=data[Number($('#image-seed').value)], sample=d.samples[index];
-    for(const [id,key] of [['input','ratio_input'],['target','ratio_target'],['copy','ratio_unchanged'],['edit','ratio_prediction']])$('#image-'+id).src=base+'assets/'+sample.images[key];
+    for(const [id,key] of [['input','ratio_input'],['target','ratio_target'],['copy','ratio_scaled'],['edit','ratio_prediction']])$('#image-'+id).src=base+'assets/'+sample.images[key];
     $$('[data-example]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.example)===index)));
-    $('#image-verdict').textContent=`Run ${d.seed+1} · Example ${index+1}. Both copies use the same model. Compare them with the target to see what the brightness edit changes.`;
+    $('#after-mse').textContent = 'MSE ' + sample.scaledMse.toFixed(7);
+    $('#before-mse').textContent = 'MSE ' + sample.exampleMse.toFixed(7);
+    const change = 100 * (sample.exampleMse / sample.scaledMse - 1);
+    const difference = Math.abs(change) < .05 ? 'about the same' :
+      `${fmt(Math.abs(change), 1)}% ${change < 0 ? 'lower' : 'higher'}`;
+    $('#image-verdict').textContent = `Run ${d.seed+1}, example ${index+1}. Mean squared pixel error was ${difference} when editing before decoding.`;
   }
-  function stop(){clearInterval(interval);interval=null;$('#cycle-images').textContent='▶ Cycle examples';$('#cycle-images').setAttribute('aria-pressed','false');}
-  $('#image-seed').addEventListener('change',draw);
+  function stop(){clearInterval(interval);interval=null;$('#cycle-images').textContent='Cycle images';$('#cycle-images').setAttribute('aria-pressed','false');}
+  $('#image-seed').addEventListener('change',()=>{stop();draw();});
   $$('[data-example]').forEach(b=>b.addEventListener('click',()=>{stop();index=Number(b.dataset.example);draw();}));
-  $('#cycle-images').addEventListener('click',()=>{if(interval){stop();return;}interval=setInterval(()=>{index=(index+1)%3;draw();},2000);$('#cycle-images').textContent='Ⅱ Pause';$('#cycle-images').setAttribute('aria-pressed','true');});
+  $('#cycle-images').addEventListener('click',()=>{if(interval){stop();return;}interval=setInterval(()=>{index=(index+1)%3;draw();},4500);$('#cycle-images').textContent='Pause';$('#cycle-images').setAttribute('aria-pressed','true');});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches)stop();});draw();
 }
@@ -160,6 +169,24 @@ function benchmarks(data) {
   draw();
 }
 
+function compareDirections() {
+  const select = $('#direction-choice');
+  if (!select) return;
+  const panels = $$('.direction-panel');
+  panels.forEach((panel, i) => {
+    const title = panel.querySelector('h3');
+    select.add(new Option(title.textContent, i));
+    title.hidden = true;
+  });
+  const show = () => panels.forEach((panel, i) => {
+    panel.hidden = i !== select.selectedIndex;
+  });
+  select.addEventListener('change', show);
+  select.closest('label').hidden = false;
+  show();
+}
+compareDirections();
+
 function inputDesign(data){
   if(!$('#pulse-chart'))return;
   let protocol='three_pulses';
@@ -167,7 +194,14 @@ function inputDesign(data){
   function draw(){
     const truth=$('#true-mechanism').value;
     const d=data.traces.find(r=>r.truth===truth&&r.protocol===protocol);
-    const w=Math.max(280,$('#pulse-chart').clientWidth-30), h=284;
+    const w=Math.max(250,$('#pulse-chart').clientWidth-30), h=390;
+    // Use the same scale for both input schedules for a given mechanism.
+    const gaps = trace => trace.protein.map((p,i) =>
+      100 * Math.abs(p-trace.rivalProtein[i]) / trace.reference_peak);
+    const delta = gaps(d);
+    const maxGap = Math.max(...delta);
+    const ceiling = Math.ceil(Math.max(...data.traces.filter(r=>r.truth===truth).flatMap(gaps)) / 2) * 2;
+    const gapY = v => 282 - 62 * v / ceiling;
     const x=t=>44+t/300*(w-62), peak=Math.max(...data.traces.filter(r=>r.truth===truth).flatMap(r=>[...r.protein,...r.rivalProtein]));
     const y=p=>177-p/peak*133;
     let out=text(44,19,'Protein · fraction of reference peak','plot-title');
@@ -177,23 +211,31 @@ function inputDesign(data){
     }
     out+=`<path class="plot-reference" d="${path(d.t.map((t,i)=>[x(t),y(d.protein[i])]))}"/>`;
     out+=`<path class="plot-alternative" d="${path(d.t.map((t,i)=>[x(t),y(d.rivalProtein[i])]))}"/>`;
-    out+=text(44,206,'Transcription input','plot-title');
-    const steps=[];d.levels.forEach((u,i)=>{steps.push([x(d.edges[i]),240-u*12],[x(d.edges[i+1]),240-u*12]);});
+    out+=text(44,205,'Absolute gap · % of reference peak','plot-title');
+    for(const tick of [0,ceiling/2,ceiling]) {
+      const py=gapY(tick);
+      out+=line(44,py,w-18,py)+text(36,py+4,tick+'%','chart-label','end');
+    }
+    out+=`<path class="gap-line" d="${path(delta.map((v,i)=>[x(d.t[i]),gapY(v)]))}"/>`;
+    out+=`<circle cx="${x(d.t[delta.indexOf(maxGap)])}" cy="${gapY(maxGap)}" r="3.5" fill="#1e574b"/>`;
+    out+=text(44,311,'Transcription input','plot-title');
+    const steps=[];d.levels.forEach((u,i)=>{steps.push([x(d.edges[i]),345-u*12],[x(d.edges[i+1]),345-u*12]);});
     out+=`<path d="${path(steps)}" fill="none" stroke="#367869" stroke-width="2"/>`;
-    for(const t of [0,100,200,300])out+=text(x(t),260,String(t),'chart-label','middle');
-    out+=text((w+26)/2,281,'Time (minutes)','chart-label','middle');
-    $('#pulse-chart').innerHTML=svg(w,h,out,`${protocol==='constant'?'Constant input':'Three pulses'}, with feedback on ${names[truth]}. The rival mechanism refits four parameters.`);
+    for(const t of [0,100,200,300])out+=text(x(t),365,String(t),'chart-label','middle');
+    out+=text((w+26)/2,386,'Time (minutes)','chart-label','middle');
+    $('#pulse-chart').innerHTML=svg(w,h,out,`${protocol==='constant'?'Constant input':'Three pulses'}, with feedback on ${names[truth]}. The rival mechanism refits four parameters. Maximum gap ${fmt(maxGap,1)}% of the reference peak.`);
     const counts=data.summary.filter(r=>r.truth===truth&&r.kappa===.02);
     for(const [id,p] of [['constant-count','constant'],['pulse-count','three_pulses']]){
       const r=counts.find(x=>x.protocol===p);$('#'+id).innerHTML=`${r.correct} <small>/ ${r.n}</small>`;
     }
-    $('#pulse-verdict').textContent=`Correct model selections when feedback slows ${names[truth]}. Shown above: ${protocol==='constant'?'constant input':'three pulses'}.`;
+    $('#pulse-gap').textContent=`With ${protocol==='constant'?'constant input':'three pulses'}, the largest gap is ${fmt(maxGap,1)}% of the constant-input reference peak. It occurs at ${d.t[delta.indexOf(maxGap)]} minutes.`;
+    $('#pulse-verdict').textContent=`Correct selections across 100 trials per schedule with feedback on ${names[truth]}.`;
   }
   $$('[data-protocol]').forEach(b=>b.addEventListener('click',()=>{protocol=b.dataset.protocol;$$('[data-protocol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();}));
   $('#true-mechanism').addEventListener('change',draw);new ResizeObserver(draw).observe($('#pulse-chart'));draw();
 }
 
-fetch(base+'assets/study-data.json').then(r=>{if(!r.ok)throw Error('Study data unavailable');return r.json();}).then(d=>{rates(d.model);recovery(d.network);brightness(d.brightness);benchmarks(d.benchmarks);inputDesign(d.inputDesign);}).catch(()=>{
-  $$('button, input, select').forEach(x=>x.disabled=true);
-  const p=document.createElement('p');p.className='copy-note';p.textContent='Interactive data could not load. The saved figures and study notes remain available.';$('main').prepend(p);
+if ($('#pulse-chart, #benchmark-chart, #image-seed, #rate-charts')) fetch(base+'assets/study-data.json').then(r=>{if(!r.ok)throw Error('Study data unavailable');return r.json();}).then(d=>{rates(d.model);recovery(d.network);brightness(d.brightness);benchmarks(d.benchmarks);inputDesign(d.inputDesign);}).catch(()=>{
+  $$('.experiment button, .experiment input, .experiment select').forEach(x=>x.disabled=true);
+  const p=document.createElement('p');p.className='copy-note';p.textContent='Interactive data could not load. Reload the page to retry, or read the saved figures and notes below.';$('main').prepend(p);
 });

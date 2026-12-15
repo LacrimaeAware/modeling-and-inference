@@ -7,6 +7,7 @@ import re
 import sys
 import markdown
 import subprocess
+from study_comparisons import flips, directions
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'site'
@@ -17,8 +18,13 @@ for path in SITE.iterdir():
 shutil.copytree(SITE/'assets',OUT/'assets',dirs_exist_ok=True)
 shutil.copytree(SITE/'vendor',OUT/'vendor',dirs_exist_ok=True)
 shutil.copytree(ROOT/'data',OUT/'data',dirs_exist_ok=True)
-for name in ['README.md','DEVELOPMENT.md','PROVENANCE.md']:
+(OUT/'scripts').mkdir(exist_ok=True)
+for script in ('brightness_summary.py', 'shortcut_test.py'):
+    shutil.copyfile(ROOT/'scripts'/script,OUT/'scripts'/script)
+for name in ['DEVELOPMENT.md','PROVENANCE.md']:
     shutil.copyfile(ROOT/name,OUT/name)
+preview=(ROOT/'README.md').read_text(encoding='utf-8').replace('](site/assets/','](assets/')
+(OUT/'README.md').write_text(preview,encoding='utf-8')
 titles={'index.html':'Modeling and Inference · LacrimaeAware','hidden-rates.html':'Biological mechanisms · Modeling and Inference',
         'gene-networks.html':'Gene-network recovery · Modeling and Inference','image-representations.html':'Image representations · Modeling and Inference',
         'methods.html':'Methods & data · Modeling and Inference','readme.html':'GitHub README · Modeling and Inference'}
@@ -57,8 +63,15 @@ for path in SITE.glob('*.html'):
     content=path.read_text(encoding='utf-8')
     (OUT/path.name).write_text(wrap(content,titles[path.name],'./'),encoding='utf-8')
 (OUT/'studies').mkdir(exist_ok=True)
+# Keep the overview and the detailed feedback study on the same input comparison.
+overview=(SITE/'index.html').read_text(encoding='utf-8')
+pulse=overview.split('<div class="experiment pulse-experiment">',1)[1].split('</section>',1)[0].strip()
+pulse='<div class="experiment pulse-experiment">'+pulse.replace('src="assets/', 'src="../assets/')
 for path in (SITE/'studies').glob('*.html'):
     content=path.read_text(encoding='utf-8')
+    content=content.replace('<!--shortcut-comparison-->',flips())
+    content=content.replace('<!--direction-comparison-->',directions())
+    content=content.replace('<!--pulse-comparison-->',pulse)
     (OUT/'studies'/path.name).write_text(wrap(content,titles[path.name],'../'),encoding='utf-8')
 for source,target,title in [('README.md','readme.html','GitHub README'),('PROVENANCE.md','provenance.html','Data sources'),('DEVELOPMENT.md','development.html','Build the portfolio')]:
     body=markdown.markdown((ROOT/source).read_text(encoding='utf-8-sig'),extensions=['tables','fenced_code'])

@@ -14,7 +14,8 @@ python scripts/check.py
 node --check site/app.js
 python -m http.server 4181 --bind 127.0.0.1 --directory dist
 </code></pre>
-<p>Open http://127.0.0.1:4181/. The generator creates figures and interactive examples from <code>data/</code>. The build renders the pages and README. The check validates local links and file checksums.</p>
+<p>Open http://127.0.0.1:4181/. The generator creates figures and interactive examples from <code>data/</code>. The build renders the pages and README. The check validates local links, data checksums and reported results against the saved measurements. Run <code>python scripts/brightness_summary.py</code> for the brightness error breakdown. These commands use archived model outputs. The repository does not include the original training and model-fitting pipelines for the archived studies.</p>
+<p>The synthetic shortcut test is self-contained. With NumPy, scikit-learn and threadpoolctl installed, run <code>python scripts/shortcut_test.py</code> to print the 150 rows of counts. The saved file is <code>data/shortcut-flips.csv</code>. The comparison figures use the archived CSV files directly at build time.</p>
 <p>The presentation is plain HTML, CSS and JavaScript. Author pages in <code>site/</code>, figures in <code>scripts/generate.py</code>, and the repository front page in <code>README.md</code>. The generated <code>dist/</code> directory is ignored by Git. <code>python scripts/build.py --pages</code> also prepares <code>docs/</code> for GitHub Pages on the main branch.</p>
 <p>Mathematics is typeset at build time with KaTeX 0.18.7, bundled in
 <code>site/vendor/katex/</code> with its <a href="vendor/katex/LICENSE">MIT license</a>.</p></main>

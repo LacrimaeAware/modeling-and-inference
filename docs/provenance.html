@@ -36,16 +36,24 @@
 <td>Standardized linear fits in both observation orders, scored against the same directed edges. Each row gives average precision, its value after assigning both directions of a gene pair their mean forward score, and orientation counts for connections with only one known direction.</td>
 </tr>
 <tr>
+<td>cluster-agreement.csv</td>
+<td>Aggregate scores for 651 perturbed RPE1 genes from Replogle et al. (2022). The leading shared direction was estimated jointly, then removed from each half. Only the aggregate remains in this release.</td>
+</tr>
+<tr>
+<td>shortcut-flips.csv</td>
+<td>Per-fit counts from a synthetic logistic classifier. The same 50 seeds are reused at each of three class strengths. Run the included shortcut test to reproduce the counts.</td>
+</tr>
+<tr>
 <td>response-scaling.csv, response-consistency.json</td>
 <td>Modular-response calculations on simulated networks and the agreement between two rankings obtained by splitting the measured RPE1 data.</td>
 </tr>
 <tr>
 <td>response-confound.csv</td>
-<td>Simulated perturbation responses with varying intervention strengths.</td>
+<td>Summary measures of reproducibility and asymmetry for synthetic and RPE1 responses.</td>
 </tr>
 <tr>
 <td>brightness-seed-*.json and .npz</td>
-<td>Image metrics and decoded outputs for three trained encoders, with three held-out bases per seed.</td>
+<td>Image metrics and decoded outputs for three trained encoders, with three held-out bases per seed. The gallery scales each ordinary reconstruction by 1.5 before clipping for display. Errors use the original arrays.</td>
 </tr>
 <tr>
 <td>brightness-transfer.csv, brightness-transfer-parameters.json</td>

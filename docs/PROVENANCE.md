@@ -9,9 +9,11 @@ The figures use recorded simulation results, benchmark scores and saved image ou
 | benchmark-dream4.csv, benchmark-boolode.csv | Average precision for each method and dataset, scored against directed connections between distinct genes in the generating network. |
 | benchmark-operator-scaling.csv | Per-dataset average precision for the same linear model under four preprocessing choices. Pair counts and a strictly increasing pseudotime comparison accompany the BoolODE results. |
 | benchmark-time-direction.csv | Standardized linear fits in both observation orders, scored against the same directed edges. Each row gives average precision, its value after assigning both directions of a gene pair their mean forward score, and orientation counts for connections with only one known direction. |
+| cluster-agreement.csv | Aggregate scores for 651 perturbed RPE1 genes from Replogle et al. (2022). The leading shared direction was estimated jointly, then removed from each half. Only the aggregate remains in this release. |
+| shortcut-flips.csv | Per-fit counts from a synthetic logistic classifier. The same 50 seeds are reused at each of three class strengths. Run the included shortcut test to reproduce the counts. |
 | response-scaling.csv, response-consistency.json | Modular-response calculations on simulated networks and the agreement between two rankings obtained by splitting the measured RPE1 data. |
-| response-confound.csv | Simulated perturbation responses with varying intervention strengths. |
-| brightness-seed-*.json and .npz | Image metrics and decoded outputs for three trained encoders, with three held-out bases per seed. |
+| response-confound.csv | Summary measures of reproducibility and asymmetry for synthetic and RPE1 responses. |
+| brightness-seed-*.json and .npz | Image metrics and decoded outputs for three trained encoders, with three held-out bases per seed. The gallery scales each ordinary reconstruction by 1.5 before clipping for display. Errors use the original arrays. |
 | brightness-transfer.csv, brightness-transfer-parameters.json | Structured-transform transfer test: six multipliers, two starting brightness levels, 96 new bases, three trained and three random encoders. All 360 method cells and fitted action parameters. |
 | color-discovery.csv | Color and thickness alignment in one batch of synthetic shapes. The fit used 40 requested pairs per shape, 20 principal components and six independent components. Shape labels determined the pairs. Color labels were used to score alignment. |
 | color-alignment-runs.csv | Color and thickness alignment in 20 runs per seed schedule. A stride of 192 gives disjoint rendering-seed ranges. A stride of 1 gives overlapping ranges. Both schedules include seed zero. |
