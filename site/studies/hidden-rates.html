@@ -2,12 +2,21 @@
   <nav class="chapter-nav" aria-label="Chapters"><a href="#feedback">Feedback signals</a><a href="#rate-ambiguity">Production rates</a></nav>
   <section class="research-chapter" id="feedback">
   <h1>Can protein levels reveal where feedback acts?</h1>
-  <p class="standfirst">A protein can slow the production of mRNA or its translation into protein. When it slowed translation, three pulses led to the correct choice in <strong>99 of 100</strong> simulations. Constant input did so in <strong>61 of 100</strong>.</p>
-  <p>Both schedules deliver the same total input over 300 minutes. One holds it steady. The other alternates 50 minutes at twice that level with 50 minutes off. Switch between them to see where the fitted curves separate.</p>
-  <!--pulse-comparison-->
-  <h2>Correct selections in 100 trials</h2>
+  <p class="standfirst">A protein can slow either mRNA production or the translation of mRNA into protein. Change the input schedule to see where the two fitted curves separate.</p>
+  <div class="experiment pulse-experiment">
+      <div class="experiment-heading"><strong>Protein response to constant and pulsed input</strong><span class="small-label">Simulation</span></div>
+      <div class="protocol-tools"><label for="true-mechanism">Where feedback acts<select id="true-mechanism"><option value="M3">Protein production</option><option value="M2">mRNA production</option></select></label><div class="segmented" role="group" aria-label="Input schedule"><button data-protocol="constant" aria-pressed="false">Constant</button><button data-protocol="three_pulses" aria-pressed="true">Three pulses</button></div></div>
+      <div class="chart" id="pulse-chart"><img src="../assets/input-design.svg" alt="Equal-total-input simulations: three pulses increase correct model selection from 61–83 to 99–100 out of 100 trials." width="1200" height="560"></div>
+      <div class="legend"><span><i class="reference"></i>Model that generated the data</span><span><i class="alternative"></i>Other model after fitting</span></div>
+      <p id="pulse-gap" class="pulse-gap" aria-live="polite"></p>
+      <div class="selection-result"><div><span>Constant input</span><strong id="constant-count">61 <small>/ 100</small></strong></div><span aria-hidden="true">→</span><div><span>Three pulses</span><strong id="pulse-count">99 <small>/ 100</small></strong></div></div>
+      <p class="experiment-verdict" id="pulse-verdict" aria-live="polite">Correct selections across 100 noisy trials per input schedule.</p>
+      <p class="fineprint">Both schedules deliver the same input over 300 minutes. Each pulse lasts 50 minutes at twice the constant level, followed by 50 minutes off.</p>
+    </div>
+  <details class="method-details"><summary>Compare all four conditions</summary>
   <div class="table-scroll"><table><thead><tr><th>True feedback mechanism</th><th>Constant input</th><th>Three pulses</th></tr></thead><tbody><tr><td>Slows mRNA production</td><td>83 / 100</td><td><strong>100 / 100</strong></td></tr><tr><td>Slows protein production</td><td>61 / 100</td><td><strong>99 / 100</strong></td></tr></tbody></table></div>
   <p>Each trial used 80 noisy protein measurements over 300 minutes. Both models refitted four parameters. The model with the smaller sum of squared errors won.</p>
+  </details>
   <details class="method-details"><summary>How uncertain are these simulation frequencies?</summary><figure><img src="../assets/input-design.svg" alt="Correct-selection counts and uncertainty intervals for constant versus pulsed transcription input, for both generating mechanisms." width="1200" height="560"><figcaption>Noise SD is 3% of each mechanism's constant-input peak, fixed across its two protocols. Error bars show 95% Wilson intervals for simulation frequency.</figcaption></figure><p>The intervals reflect repeated draws of noise at the chosen parameter values. Different parameters or a different noise model could change the result.</p></details>
   <h2>Why the input helps</h2>
   <p>In the models from <a href="https://doi.org/10.1039/D2MO00222A">Ryzowicz &amp; Yildirim (2023)</a>, both mechanisms have the same equilibrium equation for protein at fixed rates. During a rise or fall, only translational feedback contributes an <a href="../methods.html#transients">extra term that depends on how fast the protein level changes</a>. Pulses create repeated rises and falls.</p>
@@ -15,7 +24,7 @@
   </section>
   <section class="research-chapter" id="rate-ambiguity">
   <h1>Can the same data reveal both production rates?</h1>
-  <p>No. Even if the feedback mechanism is known, two different sets of production rates can give exactly the same protein curve. The example below simulates gene expression without feedback. Move the slider to multiply the transcription rate and divide the translation rate by the same factor.</p>
+  <p>Two sets of rates can produce the same protein curve. In this model without feedback, the slider increases one production rate and decreases the other by the same factor.</p>
     <div class="experiment rate-experiment">
       <div class="experiment-heading"><strong>Predicted protein and mRNA concentrations</strong></div>
       <div class="rate-flow" aria-label="Gene expression has two production steps">
@@ -32,6 +41,7 @@
     </div>
   <p>The same trade-off holds under any prescribed transcription input in both feedback models. A measurement of mRNA during the response could distinguish rate settings that protein alone cannot separate.</p>
   </section>
-  <div class="reading-links"><a href="../data/input-design.json">Counts and plotted trajectories · JSON</a><a href="../methods.html#rates">Equations, assumptions &amp; complete counts</a></div>
-  <div class="note-nav"><a href="../index.html#rates">← Overview</a><a href="gene-networks.html">Gene-network recovery →</a></div>
+<details class="method-details"><summary>Data and equations</summary>
+<div class="reading-links"><a href="../data/input-design.json">Counts and plotted trajectories · JSON</a><a href="../methods.html#rates">Equations, assumptions &amp; complete counts</a></div>
+</details>
 </main>

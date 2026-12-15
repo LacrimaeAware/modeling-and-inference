@@ -4,27 +4,30 @@
 <meta name="color-scheme" content="light"><title>Gene-network recovery · Modeling and Inference</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23252e30'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Georgia' font-size='29' fill='%23f5f3ec'%3Em%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journal.css"><script type="module" src="../app.js"></script><script type="module" src="../journal.js"></script></head>
 <body data-base="../"><a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="mast-inner wrap"><a class="brand" href="../index.html"><svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7 14 2l12 5-12 5zM2 14l12 5 12-5M2 21l12 5 12-5" stroke-width="1.7"/></svg>Modeling &amp; Inference</a><nav aria-label="Main navigation"><a href="../index.html#experiments">Experiments</a><a href="../methods.html">Methods & data</a></nav></div></header>
+<header class="mast"><div class="mast-inner wrap"><a class="brand" href="../index.html"><svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7 14 2l12 5-12 5zM2 14l12 5 12-5M2 21l12 5 12-5" stroke-width="1.7"/></svg>Modeling &amp; Inference</a><nav aria-label="Main navigation"><a href="../index.html#experiments">Experiments</a><a href="../methods.html#networks">Methods &amp; data</a></nav></div></header>
 <main class="note study-page" id="main">
   <nav class="chapter-nav" aria-label="Chapters"><a href="#ranking">Ranking genes</a><a href="#time-order">Time reversal</a><a href="#shared-signal">Shared signals</a><a href="#clusters">Gene clusters</a></nav>
   <section class="research-chapter" id="ranking">
-  <h1>Can a model tell which gene influences the other?</h1>
-  <p class="standfirst">On simulated networks, the model favored the correct direction for 86% of one-way connections on DREAM4 and 53% on BoolODE, averaged across datasets. <a href="#time-order">Reversing the observations</a> changed those scores by very different amounts.</p>
-
-  <h2 id="benchmarks">How standardizing gene expression affects the ranking</h2>
-  <p>A linear model predicts the next gene-expression profile from the current one. A larger absolute coefficient gives a possible connection a higher rank. <a href="https://gnw.sourceforge.net/resources/DREAM4%20in%20silico%20challenge.pdf">DREAM4</a> and the <a href="https://doi.org/10.1038/s41592-019-0690-6">BEELINE BoolODE simulations</a> supply known connections against which to check those rankings.</p>
+  <h1><span id="benchmarks">Does scaling help recover gene connections?</span></h1>
+  <p>A linear model predicts the next gene-expression profile. When each gene is measured on the same scale, the model ranks known connections more accurately on both benchmarks.</p>
   <div class="experiment"><div class="experiment-heading"><strong>Ranking true directed connections</strong><span class="small-label">Benchmark results</span></div>
     <div class="network-tools"><label for="benchmark-dataset">Dataset<select id="benchmark-dataset"><option value="dream4">DREAM4</option><option value="boolode">BoolODE</option></select></label><p>Average precision is higher when true connections appear near the top of the ranking.</p></div>
     <div class="chart" id="benchmark-chart"><img src="../assets/network-benchmarks.svg" alt="Mean average precision for the linear model in raw and standardized units and four comparison methods on DREAM4 and BoolODE." width="1050" height="420"></div>
     <p class="experiment-verdict" id="benchmark-caption" aria-live="polite">Five DREAM4 networks and 18 BoolODE datasets covering six network structures.</p><p class="fineprint">Each dataset contributes one average precision score per method. The lagged random forest uses a GENIE3-style regression.</p>
   </div>
+  <details class="method-details"><summary>How the rankings were calculated</summary>
+  <p>Each possible connection is ranked by the absolute value of its coefficient. The <a href="https://gnw.sourceforge.net/resources/DREAM4%20in%20silico%20challenge.pdf">DREAM4</a> and <a href="https://doi.org/10.1038/s41592-019-0690-6">BEELINE BoolODE</a> simulations supply known connections.</p>
   <p>On DREAM4, centering each gene and scaling it to unit standard deviation raised the linear model’s mean average precision from 0.370 to 0.584, moving it above the lagged random forest (0.536). On BoolODE the same change raised its score from 0.408 to 0.531, moving it above lagged LASSO (0.448).</p>
   <p>The standardized fit improved on the raw fit in all five DREAM4 networks and in 15 of the 18 BoolODE datasets. The three exceptions were replicates of the same network structure.</p>
-  </section>
+  </details>
+  <details class="method-details"><summary>Ranking results by dataset</summary>
+<div class="reading-links"><a href="../data/benchmark-dream4.csv">DREAM4</a><a href="../data/benchmark-boolode.csv">BoolODE</a><a href="../data/benchmark-operator-scaling.csv">Expression scaling</a></div>
+</details>
+</section>
   <section class="research-chapter" id="time-order">
   <h1>What changes when time runs backward?</h1>
-  <p>Reverse the observations in each pair, refit the model and check against the same network. On DREAM4, direction accuracy fell from <strong>86% to 31%</strong>. On BoolODE it barely changed, from <strong>53% to 52%</strong>. Why the difference?</p>
-  <p>DREAM4 follows one system through time. BoolODE uses different cells ordered along an inferred progression called pseudotime. Of 35,970 adjacent cell pairs, 18,993 had equal pseudotime. Swapping two tied cells reverses no measured time interval.</p>
+  <p>Reversing the observations reduced direction accuracy from 86% to 31% on DREAM4. On BoolODE it barely changed. The difference depends in part on what “time” means in each dataset.</p>
+  <p>DREAM4 follows one system through time. BoolODE orders different cells along an inferred progression. Cells tied in this ordering have no measured time interval to reverse.</p>
   <figure class="paired-study" id="direction-details">
     <h3>How often did the model favor the true direction?</h3>
     <p>For a known one-way connection A → B, compare the scores for A → B and B → A. The prediction counts as correct if the true direction scores higher.</p>
@@ -33,7 +36,7 @@
     <figcaption>Each line runs from 0% to 100%. Its midpoint marks 50%, the expected accuracy of a fair coin. Each BoolODE row averages three replicates of one network structure.</figcaption>
   </figure>
   <p>With all pairs, the forward fit had higher direction accuracy in <strong>2 of 6</strong> BoolODE structures. After excluding ties, it did better in <strong>6 of 6</strong>. Excluding ties changes the sample too, so this comparison cannot isolate the effect of ties.</p>
-  <h3>Can a good ranking conceal direction errors?</h3>
+  <details class="method-details"><summary>Can a good ranking conceal direction errors?</summary>
   <p>Yes. Average precision (AP) rewards placing true connections high in a ranking of all candidate arrows. Even if a model gives B → A a slightly higher score than the true A → B, both may rank above most unrelated pairs. That still counts as an error in the direction test.</p>
   <div class="table-scroll"><table id="reversal-results">
     <caption>Forward → backward. Each dataset has equal weight within its benchmark.</caption>
@@ -45,6 +48,7 @@
     </tbody>
   </table></div>
   <p>What if both directions between two genes get the same score? Replacing the two forward-fit scores with their mean lowered average precision in all 18 BoolODE datasets. The mean fell to 0.446, compared with 0.531 for the original scores and 0.504 when the observation pairs were read backward.</p>
+  </details>
   <p class="copy-note"><a href="../data/benchmark-time-direction.csv">Forward and backward fits by dataset</a> · <a href="../methods.html#direction">How direction was scored</a></p>
   </section>
   <section class="research-chapter" id="shared-signal">
@@ -58,11 +62,14 @@
     <p class="experiment-verdict" id="network-verdict" aria-live="polite">At a mixing weight of 0.7 and signal-to-noise ratio of 2, removal raised normalized average precision from 0.24 to 0.63.</p>
     <p class="fineprint">Average precision is normalized to the network’s edge density. Zero is the density baseline and one is a perfect ranking.</p>
   </div>
-  <h2>From a response to a direct connection</h2>
+  <details class="method-details"><summary>From a response to a direct connection</summary>
   <p>The perturbation study addresses another ambiguity: a large change can arise from a direct connection, a stronger intervention, or an indirect path through other genes. It implements <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC130547/">modular response analysis, introduced by Kholodenko et al. (2002)</a>, which uses self-responses to account for perturbation strengths.</p>
   <p>In 30 simulated linear systems with all 40 genes observed and no measurement noise, the recorded mean recovery score reached 1.000. Adding measurement noise reduced recovery in these controls, especially when genes used different measurement units. When genes are unobserved, an apparent connection can instead summarize an indirect path through a missing gene.</p>
-  <h2>Measured response consistency</h2>
+  </details>
+  <details class="method-details"><summary>Measured response consistency</summary>
   <p>In measured RPE1 cells from <a href="https://doi.org/10.1016/j.cell.2022.05.013">Replogle et al. (2022)</a>, each half of the data gave a ranking of gene pairs. The two rankings agreed more closely for raw responses (Spearman correlation 0.345) than after modular response analysis (0.115). This measures repeatability across one split. Direct-edge accuracy would require an independent reference network.</p>
+  </details>
+  <p class="copy-note"><a href="../data/network-grid.csv">Download the simulation grid</a></p>
   </section>
   <section class="research-chapter" id="clusters">
   <h1>Do gene clusters agree better after removing a shared signal?</h1>
@@ -74,8 +81,7 @@
     <p>The available <a href="../data/cluster-agreement.csv">summary CSV</a> preserves the means and the fraction of settings that improved. It cannot tell us which cluster counts improved or establish biological correctness.</p>
   </details>
   </section>
-  <div class="reading-links"><a href="../data/network-grid.csv">Full simulation grid · CSV</a><a href="../data/benchmark-dream4.csv">DREAM4 results · CSV</a><a href="../data/benchmark-boolode.csv">BoolODE results · CSV</a><a href="../data/benchmark-operator-scaling.csv">Expression scaling by dataset · CSV</a></div>
-  <div class="note-nav"><a href="hidden-rates.html">← Hidden rates</a><a href="image-representations.html">Next: image representations →</a></div>
+
 <p class="source-note"><a href="../methods.html#ai-assistance">Project credits</a></p>
 </main>
 

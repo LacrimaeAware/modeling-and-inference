@@ -1,5 +1,6 @@
 """Render paired results directly from the archived counts at build time."""
 import csv
+import json
 from pathlib import Path
 from statistics import mean
 
@@ -66,3 +67,28 @@ def directions():
         series.append(f'<section class="direction-panel"><h3>{label}</h3>' +
                       comparison('Forward', 'Reverse', 'Network', pairs) + '</section>')
     return ''.join(series)
+
+
+def trial_counts():
+    """One dot per simulated trial, grouped by outcome rather than trial order."""
+    data = json.loads((DATA / "input-design.json").read_text(encoding="utf-8"))
+    plots = []
+    for key, label, identifier in [
+        ("constant", "Constant input", "constant-count"),
+        ("three_pulses", "Three pulses", "pulse-count"),
+    ]:
+        trials = {r["truth"]: r["correct"] for r in data["summary"]
+                  if r["protocol"] == key and r["n"] == 100}
+        curve = "M4 24H196" if key == "constant" else "M4 8H36V40H68V8H100V40H132V8H164V40H196"
+        plots.append(f'<div class="trial-column" data-mrna="{trials["M2"]}" data-protein="{trials["M3"]}">'
+                     f'<strong>{label}</strong><svg class="input-profile" viewBox="0 0 200 48" aria-hidden="true">'
+                     '<path d="M4 40H196" stroke="#b8ceda" stroke-dasharray="3 4"/>'
+                     f'<path class="signal" pathLength="1" d="{curve}" fill="none" stroke="currentColor" stroke-width="3"/></svg>')
+        cells = []
+        for i in range(100):
+            state = "hit" if i < trials["M3"] else "miss"
+            x, y = 10 + 20 * (i % 10), 10 + 20 * (i // 10)
+            cells.append(f'<circle class="{state}" cx="{x}" cy="{y}" r="6.9"/>')
+        plots.append('<svg aria-hidden="true" viewBox="0 0 200 200">' + ''.join(cells) + '</svg>'
+                     f'<span id="{identifier}">{trials["M3"]} <small>/ 100</small></span></div>')
+    return ''.join(plots)

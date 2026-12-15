@@ -1,6 +1,6 @@
 <main class="note study-page trading-page" id="main">
   <nav class="chapter-nav" aria-label="Chapters">
-    <a href="#noise">Noise test</a><a href="#model">Two rules</a><a href="#simulations">960 trials</a>
+    <a href="#noise">Noise test</a><a href="#model">Two rules</a><a href="#simulations">Six rules</a>
   </nav>
   <section class="research-chapter" id="noise">
     <h1>When does randomizing backfire?</h1>
@@ -8,7 +8,6 @@
     <!--trading-chart-->
     <p>Regret is the shortfall from the better choice at a given cost. Each strategy faces the cost that makes its expected shortfall largest. The plot averages that worst-case regret over errors in the payoff estimate.</p>
     <p>Compare <strong>None</strong> with <strong>High</strong>. The fixed rule almost always sits out in both cases. The randomized choice reacts to every small overestimate, sometimes trading far more often than the true payoff justifies.</p>
-    <div class="reading-links"><a href="#model">See why the curves cross</a><a href="#simulations">Compare six rules across 960 trials</a></div>
   </section>
   <section class="research-chapter" id="model">
     <h1>How often should the rule trade?</h1>
@@ -31,7 +30,7 @@
       <div class="math-block" data-tex="\mathbb{E} R_{\rm rand}=0.09+0.1 A(0.1)+0.9 A(0.9)."></div>
       <p>At zero noise the chart uses the known-payoff values. The Gaussian assumption describes the estimation error in this example. No market data enter the calculation.</p>
     </details>
-    <div class="reading-links"><a href="#noise">Try the noise experiment</a><a href="../scripts/trading_costs.py">Python calculations</a></div>
+    <div class="reading-links"><a href="../scripts/trading_costs.py">Python calculations</a></div>
   </section>
   <section class="research-chapter" id="simulations">
     <h1>Does a randomized choice help with six trading rules?</h1>
@@ -46,7 +45,7 @@
       <p>At each of nine base costs from 0 to 0.02, the simulator compares the selected strategy with the best fixed candidate on that same held-out signal path. The score uses the simulator’s conditional mean payoff and the largest regret across those costs. Trials are independent simulated episodes. Neither realized investment returns nor a live trading strategy are measured.</p>
       <p>The CSV contains both scores for each scenario and seed. Its 960 pairs support recalculating the means and uncertainty intervals. Generating the underlying paths requires the original simulator.</p>
     </details>
-    <div class="reading-links"><a href="../data/trading-regret.csv">960 paired scores (CSV)</a><a href="../scripts/trading_costs.py">Recompute the summary</a><a href="#noise">Back to the experiment</a></div>
+    <div class="reading-links"><a href="../data/trading-regret.csv">960 paired scores (CSV)</a><a href="../scripts/trading_costs.py">Recompute the summary</a></div>
   </section>
   <p class="source-note">AI tools assisted with code, calculations and exposition for this study.</p>
 </main>

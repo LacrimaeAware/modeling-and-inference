@@ -29,6 +29,10 @@ function chapters() {
       if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
+    if (home) {
+      const methods = document.querySelector('.mast a[href*="methods.html"]');
+      if (methods) methods.hash = selected.id;
+    }
     if (owner) {
       for (let el = target; el; el = el.parentElement) {
         if (el.tagName === 'DETAILS') el.open = true;
@@ -46,6 +50,17 @@ function chapters() {
       }
     }
   }
+  // Print every section, preserving the reader's place afterward.
+  let collapsed = [];
+  window.addEventListener('beforeprint', () => {
+    panels.forEach(panel => panel.hidden = false);
+    collapsed = Array.from(root.querySelectorAll('details:not([open])'));
+    collapsed.forEach(el => el.open = true);
+  });
+  window.addEventListener('afterprint', () => {
+    collapsed.forEach(el => el.open = false);
+    activate();
+  });
   activate();
   window.addEventListener('hashchange', () => activate(true));
   links.forEach((link) =>
@@ -105,7 +120,14 @@ function coverFigure(canvas, samples) {
     example = (example + 1) % samples.length;
     redraw();
   });
-  redraw();
+  const panel = canvas.closest('section');
+  if (panel) {
+    new MutationObserver(() => {
+      if (panel.hidden) cancelAnimationFrame(frame);
+      else redraw();
+    }).observe(panel, {attributes:true, attributeFilter:['hidden']});
+  }
+  if (!panel?.hidden) redraw();
 }
 
 chapters();

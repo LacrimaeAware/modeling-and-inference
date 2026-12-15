@@ -1,29 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Experiments with biological models, gene networks and image representations, with interactive figures and results.">
+<meta name="description" content="How estimation errors change the choice between a fixed trading rule and randomization. Explore a Gaussian calculation and 960 paired simulations.">
 <meta name="color-scheme" content="light"><title>Modeling and Inference · LacrimaeAware</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23252e30'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Georgia' font-size='29' fill='%23f5f3ec'%3Em%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="./vendor/katex/katex.min.css"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./journal.css"><link rel="stylesheet" href="./trading.css"><script type="module" src="./app.js"></script><script type="module" src="./journal.js"></script></head>
 <body data-base="./"><a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="mast-inner wrap"><a class="brand" href="./index.html"><svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7 14 2l12 5-12 5zM2 14l12 5 12-5M2 21l12 5 12-5" stroke-width="1.7"/></svg>Modeling &amp; Inference</a><nav aria-label="Main navigation"><a href="./index.html#experiments">Experiments</a><a href="./methods.html">Methods & data</a></nav></div></header>
-<main id="main">
-  <div class="opening">
-    <div class="plate wrap">
-      <div class="opening-text">
-        <h1>What can a model <em>really</em> tell us?</h1>
-        <p>Two models can match the same measurements for different reasons. Change the input, reverse time or inspect a single pixel to see where their predictions part ways.</p>
-        <a href="studies/image-representations.html#encoder">Explore the brightness experiment <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h20M13 1l7 7-7 7"/></svg></a>
-      </div>
-      <figure class="map-preview">
-        <div class="preview-canvas">
-          <canvas role="img" aria-live="polite" id="cover" width="1056" height="720" aria-label="Error differences between two methods of adjusting image brightness"></canvas>
-          <noscript><style>#cover,.map-key{display:none}</style><img src="assets/brightness-transfer.svg" alt="Prediction errors for different brightness multipliers"></noscript>
-        </div>
-        <figcaption><div class="map-key"><b>Closer at each pixel</b><span>Code edit</span><span>Pixel edit</span></div>
-          <button type="button" id="new-example" hidden>Next image <svg width="19" height="14" viewBox="0 0 22 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h20M13 1l7 7-7 7"/></svg></button>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
+<header class="mast"><div class="mast-inner wrap"><a class="brand" href="./index.html"><svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7 14 2l12 5-12 5zM2 14l12 5 12-5M2 21l12 5 12-5" stroke-width="1.7"/></svg>Modeling &amp; Inference</a><nav aria-label="Main navigation"><a href="./index.html#experiments">Experiments</a><a href="./methods.html">Methods &amp; data</a></nav></div></header>
+<main id="main" class="study-index">
+  <h1 class="sr-index">Interactive studies in modeling and inference</h1>
   <nav class="topics wrap" aria-label="Experiments by subject" id="experiments">
     <a href="#rates">
       <svg viewBox="0 0 85 58" fill="none" stroke-width="2.4" aria-hidden="true"><path stroke="#126c98" d="M1 49C17 48 13 5 26 11S35 52 48 37 53 6 63 12 70 49 84 41"/><path stroke="#bd531d" d="M1 49C14 49 18 18 26 20S36 49 48 33 54 13 64 20 70 44 84 38" stroke-dasharray="4 3"/></svg>
@@ -31,11 +14,11 @@
     </a>
     <a href="#networks">
       <svg viewBox="0 0 85 58" fill="#126c98" aria-hidden="true"><path fill="none" stroke="#6c9cb5" stroke-width="1.8" d="M7 32 26 8 43 35 26 50 7 32 43 35 61 13 77 40 43 35M26 8 61 13"/><circle cx="7" cy="32" r="5"/><circle cx="26" cy="8" r="6"/><circle cx="43" cy="35" r="7" fill="#bd531d"/><circle cx="26" cy="50" r="4"/><circle cx="61" cy="13" r="5"/><circle cx="77" cy="40" r="5"/></svg>
-      <span><b>Gene networks</b><small>Reverse the observed order</small></span>
+      <span><b>Gene networks</b><small>Compare prediction methods</small></span>
     </a>
     <a href="#representations">
       <svg viewBox="0 0 85 58" fill="none" stroke-width="3" aria-hidden="true"><path stroke="#126c98" d="M4 41 23 9 42 41Z"/><rect x="30" y="19" width="30" height="30" stroke="#bd531d"/><circle cx="63" cy="24" r="17" stroke="#126c98"/></svg>
-      <span><b>Image features</b><small>Test what a classifier learns</small></span>
+      <span><b>Image features</b><small>Inspect brightness errors</small></span>
     </a>
     <a href="#trading">
       <svg viewBox="0 0 85 58" fill="none" stroke-width="3" aria-hidden="true"><path stroke="#126c98" stroke-dasharray="6 4" d="M2 43C55 43 64 41 83 19"/><path stroke="#bd531d" d="M2 50C34 23 49 19 83 5"/><circle cx="54" cy="40" r="4" fill="#126c98"/><circle cx="54" cy="17" r="4" fill="#bd531d"/></svg>
@@ -43,34 +26,29 @@
     </a>
   </nav>
   <div class="overview-panels">
-  <section class="study wrap" id="rates">
-    <div class="study-copy">
-      <h2>Can pulses distinguish two feedback mechanisms?</h2>
-      <p>A cell can slow the production of mRNA or slow its translation into protein. Either mechanism can produce a similar protein level under constant input. Three pulses expose differences in how the protein level rises and falls.</p>
-      <p class="context-line">Based on the gene-expression models in <a href="https://doi.org/10.1039/D2MO00222A">Ryzowicz &amp; Yildirim (2023)</a>.</p>
-      <a class="text-link" href="studies/hidden-rates.html">What distinguishes the mechanisms?</a>
-      <a class="text-link" href="studies/hidden-rates.html#rate-ambiguity">Vary two rates and keep the same protein curve</a>
-    </div>
-    <div class="experiment pulse-experiment">
-      <div class="experiment-heading"><strong>Protein response to constant and pulsed input</strong><span class="small-label">Simulation</span></div>
-      <div class="protocol-tools"><label for="true-mechanism">Where feedback acts<select id="true-mechanism"><option value="M3">Protein production</option><option value="M2">mRNA production</option></select></label><div class="segmented" role="group" aria-label="Input schedule"><button data-protocol="constant" aria-pressed="false">Constant</button><button data-protocol="three_pulses" aria-pressed="true">Three pulses</button></div></div>
-      <div class="chart" id="pulse-chart"><img src="assets/input-design.svg" alt="Equal-total-input simulations: three pulses increase correct model selection from 61–83 to 99–100 out of 100 trials." width="1200" height="560"></div>
-      <div class="legend"><span><i class="reference"></i>Model that generated the data</span><span><i class="alternative"></i>Other model after fitting</span></div>
-      <p id="pulse-gap" class="pulse-gap" aria-live="polite"></p>
-      <div class="selection-result"><div><span>Constant input</span><strong id="constant-count">61 <small>/ 100</small></strong></div><span aria-hidden="true">→</span><div><span>Three pulses</span><strong id="pulse-count">99 <small>/ 100</small></strong></div></div>
-      <p class="experiment-verdict" id="pulse-verdict" aria-live="polite">Correct selections across 100 noisy trials per input schedule.</p>
-      <p class="fineprint">The curves show one comparison sampled on a fine time grid. Each noisy trial uses 80 observations. The schedules have equal total input, duration and noise.</p>
-    </div>
-  </section>
-
-  <section class="network-band" id="networks">
-    <div class="study wrap">
+    <section class="study wrap" id="rates">
       <div class="study-copy">
-        <h2>Which gene influences which?</h2>
-        <p>On two simulated benchmarks, a linear model ranked known connections most accurately on average after each gene’s expression was centered and scaled.</p>
-        <p>For connections known to run in just one direction, the model gave that direction the higher score 86% of the time on DREAM4 and 53% on BoolODE, averaging over datasets. On BoolODE, even fitting the observations in reverse order left much of the overall ranking score intact.</p>
-        <a class="text-link" href="studies/gene-networks.html#time-order">What changes when time runs backward?</a>
-        <a class="text-link" href="studies/gene-networks.html#clusters">Compare gene clusters across two halves</a>
+        <h2>Can a pulse reveal how a cell responds?</h2>
+        <p>Two feedback mechanisms can lead to the same steady protein level. Three pulses make the difference easier to detect, even with the same total input.</p>
+        <div class="mechanism-choice">
+          <label for="true-mechanism">Which step does the protein slow?</label>
+          <select id="true-mechanism"><option value="M3">Protein production</option><option value="M2">mRNA production</option></select>
+        </div>
+        <a class="text-link" href="studies/hidden-rates.html">Compare the protein curves</a>
+      </div>
+      <figure class="trial-plot" id="pulse-chart">
+        <figcaption>How often did the model identify the right mechanism?</figcaption>
+        <div class="trial-pair"><div class="trial-column" data-mrna="83" data-protein="61"><strong>Constant input</strong><svg class="input-profile" viewBox="0 0 200 48" aria-hidden="true"><path d="M4 40H196" stroke="#b8ceda" stroke-dasharray="3 4"/><path class="signal" pathLength="1" d="M4 24H196" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg aria-hidden="true" viewBox="0 0 200 200"><circle class="hit" cx="10" cy="10" r="6.9"/><circle class="hit" cx="30" cy="10" r="6.9"/><circle class="hit" cx="50" cy="10" r="6.9"/><circle class="hit" cx="70" cy="10" r="6.9"/><circle class="hit" cx="90" cy="10" r="6.9"/><circle class="hit" cx="110" cy="10" r="6.9"/><circle class="hit" cx="130" cy="10" r="6.9"/><circle class="hit" cx="150" cy="10" r="6.9"/><circle class="hit" cx="170" cy="10" r="6.9"/><circle class="hit" cx="190" cy="10" r="6.9"/><circle class="hit" cx="10" cy="30" r="6.9"/><circle class="hit" cx="30" cy="30" r="6.9"/><circle class="hit" cx="50" cy="30" r="6.9"/><circle class="hit" cx="70" cy="30" r="6.9"/><circle class="hit" cx="90" cy="30" r="6.9"/><circle class="hit" cx="110" cy="30" r="6.9"/><circle class="hit" cx="130" cy="30" r="6.9"/><circle class="hit" cx="150" cy="30" r="6.9"/><circle class="hit" cx="170" cy="30" r="6.9"/><circle class="hit" cx="190" cy="30" r="6.9"/><circle class="hit" cx="10" cy="50" r="6.9"/><circle class="hit" cx="30" cy="50" r="6.9"/><circle class="hit" cx="50" cy="50" r="6.9"/><circle class="hit" cx="70" cy="50" r="6.9"/><circle class="hit" cx="90" cy="50" r="6.9"/><circle class="hit" cx="110" cy="50" r="6.9"/><circle class="hit" cx="130" cy="50" r="6.9"/><circle class="hit" cx="150" cy="50" r="6.9"/><circle class="hit" cx="170" cy="50" r="6.9"/><circle class="hit" cx="190" cy="50" r="6.9"/><circle class="hit" cx="10" cy="70" r="6.9"/><circle class="hit" cx="30" cy="70" r="6.9"/><circle class="hit" cx="50" cy="70" r="6.9"/><circle class="hit" cx="70" cy="70" r="6.9"/><circle class="hit" cx="90" cy="70" r="6.9"/><circle class="hit" cx="110" cy="70" r="6.9"/><circle class="hit" cx="130" cy="70" r="6.9"/><circle class="hit" cx="150" cy="70" r="6.9"/><circle class="hit" cx="170" cy="70" r="6.9"/><circle class="hit" cx="190" cy="70" r="6.9"/><circle class="hit" cx="10" cy="90" r="6.9"/><circle class="hit" cx="30" cy="90" r="6.9"/><circle class="hit" cx="50" cy="90" r="6.9"/><circle class="hit" cx="70" cy="90" r="6.9"/><circle class="hit" cx="90" cy="90" r="6.9"/><circle class="hit" cx="110" cy="90" r="6.9"/><circle class="hit" cx="130" cy="90" r="6.9"/><circle class="hit" cx="150" cy="90" r="6.9"/><circle class="hit" cx="170" cy="90" r="6.9"/><circle class="hit" cx="190" cy="90" r="6.9"/><circle class="hit" cx="10" cy="110" r="6.9"/><circle class="hit" cx="30" cy="110" r="6.9"/><circle class="hit" cx="50" cy="110" r="6.9"/><circle class="hit" cx="70" cy="110" r="6.9"/><circle class="hit" cx="90" cy="110" r="6.9"/><circle class="hit" cx="110" cy="110" r="6.9"/><circle class="hit" cx="130" cy="110" r="6.9"/><circle class="hit" cx="150" cy="110" r="6.9"/><circle class="hit" cx="170" cy="110" r="6.9"/><circle class="hit" cx="190" cy="110" r="6.9"/><circle class="hit" cx="10" cy="130" r="6.9"/><circle class="miss" cx="30" cy="130" r="6.9"/><circle class="miss" cx="50" cy="130" r="6.9"/><circle class="miss" cx="70" cy="130" r="6.9"/><circle class="miss" cx="90" cy="130" r="6.9"/><circle class="miss" cx="110" cy="130" r="6.9"/><circle class="miss" cx="130" cy="130" r="6.9"/><circle class="miss" cx="150" cy="130" r="6.9"/><circle class="miss" cx="170" cy="130" r="6.9"/><circle class="miss" cx="190" cy="130" r="6.9"/><circle class="miss" cx="10" cy="150" r="6.9"/><circle class="miss" cx="30" cy="150" r="6.9"/><circle class="miss" cx="50" cy="150" r="6.9"/><circle class="miss" cx="70" cy="150" r="6.9"/><circle class="miss" cx="90" cy="150" r="6.9"/><circle class="miss" cx="110" cy="150" r="6.9"/><circle class="miss" cx="130" cy="150" r="6.9"/><circle class="miss" cx="150" cy="150" r="6.9"/><circle class="miss" cx="170" cy="150" r="6.9"/><circle class="miss" cx="190" cy="150" r="6.9"/><circle class="miss" cx="10" cy="170" r="6.9"/><circle class="miss" cx="30" cy="170" r="6.9"/><circle class="miss" cx="50" cy="170" r="6.9"/><circle class="miss" cx="70" cy="170" r="6.9"/><circle class="miss" cx="90" cy="170" r="6.9"/><circle class="miss" cx="110" cy="170" r="6.9"/><circle class="miss" cx="130" cy="170" r="6.9"/><circle class="miss" cx="150" cy="170" r="6.9"/><circle class="miss" cx="170" cy="170" r="6.9"/><circle class="miss" cx="190" cy="170" r="6.9"/><circle class="miss" cx="10" cy="190" r="6.9"/><circle class="miss" cx="30" cy="190" r="6.9"/><circle class="miss" cx="50" cy="190" r="6.9"/><circle class="miss" cx="70" cy="190" r="6.9"/><circle class="miss" cx="90" cy="190" r="6.9"/><circle class="miss" cx="110" cy="190" r="6.9"/><circle class="miss" cx="130" cy="190" r="6.9"/><circle class="miss" cx="150" cy="190" r="6.9"/><circle class="miss" cx="170" cy="190" r="6.9"/><circle class="miss" cx="190" cy="190" r="6.9"/></svg><span id="constant-count">61 <small>/ 100</small></span></div><div class="trial-column" data-mrna="100" data-protein="99"><strong>Three pulses</strong><svg class="input-profile" viewBox="0 0 200 48" aria-hidden="true"><path d="M4 40H196" stroke="#b8ceda" stroke-dasharray="3 4"/><path class="signal" pathLength="1" d="M4 8H36V40H68V8H100V40H132V8H164V40H196" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg aria-hidden="true" viewBox="0 0 200 200"><circle class="hit" cx="10" cy="10" r="6.9"/><circle class="hit" cx="30" cy="10" r="6.9"/><circle class="hit" cx="50" cy="10" r="6.9"/><circle class="hit" cx="70" cy="10" r="6.9"/><circle class="hit" cx="90" cy="10" r="6.9"/><circle class="hit" cx="110" cy="10" r="6.9"/><circle class="hit" cx="130" cy="10" r="6.9"/><circle class="hit" cx="150" cy="10" r="6.9"/><circle class="hit" cx="170" cy="10" r="6.9"/><circle class="hit" cx="190" cy="10" r="6.9"/><circle class="hit" cx="10" cy="30" r="6.9"/><circle class="hit" cx="30" cy="30" r="6.9"/><circle class="hit" cx="50" cy="30" r="6.9"/><circle class="hit" cx="70" cy="30" r="6.9"/><circle class="hit" cx="90" cy="30" r="6.9"/><circle class="hit" cx="110" cy="30" r="6.9"/><circle class="hit" cx="130" cy="30" r="6.9"/><circle class="hit" cx="150" cy="30" r="6.9"/><circle class="hit" cx="170" cy="30" r="6.9"/><circle class="hit" cx="190" cy="30" r="6.9"/><circle class="hit" cx="10" cy="50" r="6.9"/><circle class="hit" cx="30" cy="50" r="6.9"/><circle class="hit" cx="50" cy="50" r="6.9"/><circle class="hit" cx="70" cy="50" r="6.9"/><circle class="hit" cx="90" cy="50" r="6.9"/><circle class="hit" cx="110" cy="50" r="6.9"/><circle class="hit" cx="130" cy="50" r="6.9"/><circle class="hit" cx="150" cy="50" r="6.9"/><circle class="hit" cx="170" cy="50" r="6.9"/><circle class="hit" cx="190" cy="50" r="6.9"/><circle class="hit" cx="10" cy="70" r="6.9"/><circle class="hit" cx="30" cy="70" r="6.9"/><circle class="hit" cx="50" cy="70" r="6.9"/><circle class="hit" cx="70" cy="70" r="6.9"/><circle class="hit" cx="90" cy="70" r="6.9"/><circle class="hit" cx="110" cy="70" r="6.9"/><circle class="hit" cx="130" cy="70" r="6.9"/><circle class="hit" cx="150" cy="70" r="6.9"/><circle class="hit" cx="170" cy="70" r="6.9"/><circle class="hit" cx="190" cy="70" r="6.9"/><circle class="hit" cx="10" cy="90" r="6.9"/><circle class="hit" cx="30" cy="90" r="6.9"/><circle class="hit" cx="50" cy="90" r="6.9"/><circle class="hit" cx="70" cy="90" r="6.9"/><circle class="hit" cx="90" cy="90" r="6.9"/><circle class="hit" cx="110" cy="90" r="6.9"/><circle class="hit" cx="130" cy="90" r="6.9"/><circle class="hit" cx="150" cy="90" r="6.9"/><circle class="hit" cx="170" cy="90" r="6.9"/><circle class="hit" cx="190" cy="90" r="6.9"/><circle class="hit" cx="10" cy="110" r="6.9"/><circle class="hit" cx="30" cy="110" r="6.9"/><circle class="hit" cx="50" cy="110" r="6.9"/><circle class="hit" cx="70" cy="110" r="6.9"/><circle class="hit" cx="90" cy="110" r="6.9"/><circle class="hit" cx="110" cy="110" r="6.9"/><circle class="hit" cx="130" cy="110" r="6.9"/><circle class="hit" cx="150" cy="110" r="6.9"/><circle class="hit" cx="170" cy="110" r="6.9"/><circle class="hit" cx="190" cy="110" r="6.9"/><circle class="hit" cx="10" cy="130" r="6.9"/><circle class="hit" cx="30" cy="130" r="6.9"/><circle class="hit" cx="50" cy="130" r="6.9"/><circle class="hit" cx="70" cy="130" r="6.9"/><circle class="hit" cx="90" cy="130" r="6.9"/><circle class="hit" cx="110" cy="130" r="6.9"/><circle class="hit" cx="130" cy="130" r="6.9"/><circle class="hit" cx="150" cy="130" r="6.9"/><circle class="hit" cx="170" cy="130" r="6.9"/><circle class="hit" cx="190" cy="130" r="6.9"/><circle class="hit" cx="10" cy="150" r="6.9"/><circle class="hit" cx="30" cy="150" r="6.9"/><circle class="hit" cx="50" cy="150" r="6.9"/><circle class="hit" cx="70" cy="150" r="6.9"/><circle class="hit" cx="90" cy="150" r="6.9"/><circle class="hit" cx="110" cy="150" r="6.9"/><circle class="hit" cx="130" cy="150" r="6.9"/><circle class="hit" cx="150" cy="150" r="6.9"/><circle class="hit" cx="170" cy="150" r="6.9"/><circle class="hit" cx="190" cy="150" r="6.9"/><circle class="hit" cx="10" cy="170" r="6.9"/><circle class="hit" cx="30" cy="170" r="6.9"/><circle class="hit" cx="50" cy="170" r="6.9"/><circle class="hit" cx="70" cy="170" r="6.9"/><circle class="hit" cx="90" cy="170" r="6.9"/><circle class="hit" cx="110" cy="170" r="6.9"/><circle class="hit" cx="130" cy="170" r="6.9"/><circle class="hit" cx="150" cy="170" r="6.9"/><circle class="hit" cx="170" cy="170" r="6.9"/><circle class="hit" cx="190" cy="170" r="6.9"/><circle class="hit" cx="10" cy="190" r="6.9"/><circle class="hit" cx="30" cy="190" r="6.9"/><circle class="hit" cx="50" cy="190" r="6.9"/><circle class="hit" cx="70" cy="190" r="6.9"/><circle class="hit" cx="90" cy="190" r="6.9"/><circle class="hit" cx="110" cy="190" r="6.9"/><circle class="hit" cx="130" cy="190" r="6.9"/><circle class="hit" cx="150" cy="190" r="6.9"/><circle class="hit" cx="170" cy="190" r="6.9"/><circle class="miss" cx="190" cy="190" r="6.9"/></svg><span id="pulse-count">99 <small>/ 100</small></span></div></div>
+        <p id="pulse-gap" aria-live="polite"></p>
+        <p id="pulse-verdict">Each dot represents one simulation. Filled dots mark correct choices.</p>
+      </figure>
+    </section>
+    <section class="study wrap" id="networks">
+      <div class="study-copy">
+        <h2>Which genes influence each other?</h2>
+        <p>A model predicts how gene activity will change. It ranks the connections it thinks are strongest. Can it recover the ones built into a simulated network?</p>
+        <p>In both datasets, the linear model ranked connections more accurately after standardizing each gene’s expression.</p>
+        <a class="text-link" href="studies/gene-networks.html#time-order">Reverse the order of observations</a>
       </div>
       <div class="experiment network-experiment">
         <div class="experiment-heading"><strong>Ranking known connections</strong><span class="small-label">Simulated networks</span></div>
@@ -78,38 +56,35 @@
         <div class="chart" id="benchmark-chart"><img class="fallback" src="assets/network-benchmarks.svg" alt="Across both benchmarks, the linear model ranks higher after its inputs and responses are standardized." width="1050" height="420"></div>
         <p class="fineprint" id="benchmark-caption" aria-live="polite">Each score averages the results for the networks in one benchmark.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="study wrap" id="representations">
-    <div class="study-copy">
-      <h2>Can variation within a class tell us what to keep?</h2>
-      <p>A handwritten 3 can be sharp or blurry. If most 3s in the training set are blurry and most 5s and 8s are sharp, blur also looks like a difference between digits.</p>
-      <p>With strong blur tied to training labels, removing eight directions of variation raised nearest-mean accuracy from 55.2% to 73.1%. When blur was independent, the same change lowered accuracy from 87.4% to 82.8%.</p>
-      <a class="text-link" href="studies/image-representations.html#shortcut">Can adding a shortcut flip a prediction?</a>
-      <a class="text-link" href="studies/image-representations.html">Compare digits and shapes</a>
-      <a class="text-link" href="studies/image-representations.html#encoder">Try the autoencoder brightness test</a>
-    </div>
-    <div class="experiment geometry-experiment">
-      <div class="experiment-heading"><strong>Accuracy on held-out 3s, 5s and 8s</strong><span class="small-label">Ten image splits</span></div>
-      <table class="digit-results"><thead><tr><th scope="col">Classification rule</th><th scope="col">Class-linked training blur</th><th scope="col">Independent training blur</th></tr></thead><tbody>
-        <tr><th scope="row">Leave directions unchanged</th><td>55.2%</td><td>87.4%</td></tr>
-        <tr><th scope="row">Weight by class variation</th><td>54.3%</td><td>86.8%</td></tr>
-        <tr><th scope="row">Remove selected directions</th><td>73.1%</td><td>82.8%</td></tr>
-        <tr><th scope="row">Regularized linear discriminant analysis</th><td>75.2%</td><td>93.3%</td></tr>
-      </tbody></table>
-      <p class="fineprint">The first three rules classify an image by the nearest average digit after the indicated change. Blur is independent of the digit in both test conditions.</p>
-    </div>
-  </section>
-
-  <section class="study wrap" id="trading">
-    <div class="study-copy">
-      <h2>Can uncertainty change the better choice?</h2>
-      <p>When trading costs are uncertain, randomizing between two rules can reduce the worst shortfall from the better rule. Noise in the payoff estimate can erase that advantage.</p>
-      <a class="text-link" href="studies/trading-costs.html">Move the noise slider</a>
-      <a class="text-link" href="studies/trading-costs.html#simulations">Compare six rules across 960 trials</a>
-    </div>
-    <div class="experiment"><div class="cost-chart">
+    </section>
+    <section class="study wrap" id="representations">
+      <div class="study-copy">
+        <h2>Where should you brighten an image?</h2>
+        <p>An autoencoder compresses an image into 32 numbers. You can edit those numbers before decoding or brighten the pixels afterward.</p>
+        <p>Each square shows which edit came closer to the target at that pixel. Try a different image to see where the errors move.</p>
+        <a class="text-link" href="studies/image-representations.html#encoder">Inspect individual pixels</a>
+        <a class="text-link" href="studies/image-representations.html#shortcut">Test a classifier for shortcuts</a>
+      </div>
+      <figure class="map-preview">
+        <div class="preview-canvas">
+          <canvas role="img" aria-live="polite" id="cover" width="1056" height="720" aria-label="Error differences between two methods of adjusting image brightness"></canvas>
+          <noscript><style>#cover,.map-key{display:none}</style><img src="assets/brightness-transfer.svg" alt="Prediction errors for different brightness multipliers"></noscript>
+        </div>
+        <figcaption><div class="map-key"><b>Closer edit</b><span>Code edit</span><span>Pixel edit</span></div>
+          <button type="button" id="new-example" hidden>Next image <svg width="19" height="14" viewBox="0 0 22 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h20M13 1l7 7-7 7"/></svg></button>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="study wrap" id="trading">
+      <div class="study-copy">
+        <h2>When does randomizing backfire?</h2>
+        <p>A trader can sit out or trade at an uncertain cost. Randomly choosing between the two can reduce the largest shortfall from the better choice.</p>
+        <p>Raise the noise in the payoff estimate to see when the advantage disappears.</p>
+        <a class="text-link" href="studies/trading-costs.html#model">See why the curves cross</a>
+        <a class="text-link" href="studies/trading-costs.html#simulations">Compare six trading rules</a>
+      </div>
+      <div class="cost-lab">
+    <div class="cost-chart">
       <div class="cost-title">Expected worst-case regret <span>Lower is better</span></div>
       <div class="cost-key"><span>Fixed rule</span><span>Randomized choice</span></div>
       <div class="cost-plane" role="img" aria-label="The randomized choice starts at 0.090, below the fixed rule at 0.100. Its regret curve crosses above the fixed rule near a noise level of 0.025." style="--at:80%;--fixed:68.16658%;--random:28.47300%">
@@ -122,10 +97,25 @@
         <div class="cost-mark"><i></i><i></i></div>
       </div>
       <div class="cost-axis">Standard deviation of the payoff estimate</div>
+    </div>
+    <div class="cost-controls">
+      <div class="cost-range" hidden>
+        <label for="cost-sd">Estimation noise <output for="cost-sd">0.200</output></label>
+        <input type="range" min="0" max="0.25" step="0.001" value="0.2" id="cost-sd">
+        <div class="cost-presets"><button type="button" data-sd="0">None</button><button type="button" data-sd="0.02">Low</button><button type="button" data-sd="0.2" aria-pressed="true">High</button></div>
+      </div>
+      <noscript>At a noise level of 0.200</noscript>
+      <div aria-live="polite" aria-atomic="true">
+        <dl class="cost-values"><div><dt>Fixed rule</dt><dd>0.1182</dd></div>
+        <div><dt>Randomized choice</dt><dd>0.1658</dd></div></dl>
+        <p class="cost-difference">Randomization raises expected regret by 0.0476.</p>
+      </div>
     </div></div>
-  </section>
+    <script type="application/json" id="cost-points">[[0.1,0.09],[0.1,0.090398942],[0.1,0.090797885],[0.1,0.091196827],[0.1,0.091595769],[0.1,0.091994711],[0.1,0.092393654],[0.1,0.092792596],[0.1,0.093191538],[0.1,0.093590481],[0.1,0.093989423],[0.1,0.094388365],[0.1,0.094787307],[0.1,0.09518625],[0.1,0.095585192],[0.1,0.095984134],[0.1,0.096383076],[0.1,0.096782019],[0.1,0.097180961],[0.1,0.097579903],[0.1,0.097978846],[0.1,0.098377787],[0.1,0.098776729],[0.1,0.099175669],[0.1,0.099574607],[0.1,0.099973539],[0.1,0.100372463],[0.1,0.100771373],[0.1,0.101170261],[0.1,0.101569118],[0.1,0.101967932],[0.1,0.102366689],[0.1,0.102765372],[0.1,0.103163963],[0.1,0.103562441],[0.1,0.103960784],[0.1,0.104358971],[0.1,0.104756977],[0.1,0.105154778],[0.1,0.105552352],[0.1,0.105949675],[0.1,0.106346724],[0.1,0.106743477],[0.1,0.107139914],[0.1,0.107536015],[0.1,0.107931763],[0.1,0.10832714],[0.1,0.108722131],[0.1,0.109116723],[0.1,0.109510903],[0.1,0.109904661],[0.1,0.110297986],[0.1,0.110690872],[0.1,0.111083312],[0.1,0.1114753],[0.1,0.111866832],[0.1,0.112257905],[0.1,0.112648516],[0.1,0.113038665],[0.1,0.113428352],[0.1,0.113817578],[0.1,0.114206342],[0.1,0.114594648],[0.1,0.114982499],[0.1,0.115369896],[0.1,0.115756845],[0.100000001,0.116143349],[0.100000001,0.116529413],[0.100000002,0.116915041],[0.100000003,0.117300239],[0.100000004,0.117685012],[0.100000007,0.118069366],[0.100000011,0.118453306],[0.100000017,0.118836839],[0.100000026,0.119219971],[0.100000039,0.119602708],[0.100000057,0.119985056],[0.100000082,0.120367021],[0.100000117,0.120748611],[0.100000165,0.121129831],[0.100000229,0.121510687],[0.100000315,0.121891188],[0.100000429,0.122271337],[0.100000576,0.122651143],[0.100000767,0.123030611],[0.100001011,0.123409748],[0.10000132,0.123788559],[0.100001709,0.124167052],[0.100002193,0.124545231],[0.100002791,0.124923104],[0.100003525,0.125300676],[0.100004419,0.125677952],[0.1000055,0.126054939],[0.100006799,0.126431642],[0.10000835,0.126808067],[0.100010191,0.127184219],[0.100012363,0.127560104],[0.100014913,0.127935727],[0.100017888,0.128311092],[0.100021344,0.128686206],[0.100025337,0.129061073],[0.10002993,0.129435698],[0.10003519,0.129810086],[0.100041186,0.130184242],[0.100047995,0.130558169],[0.100055694,0.130931873],[0.100064367,0.131305358],[0.100074102,0.131678629],[0.10008499,0.132051689],[0.100097125,0.132424542],[0.100110606,0.132797194],[0.100125534,0.133169647],[0.100142016,0.133541906],[0.100160158,0.133913974],[0.100180072,0.134285855],[0.100201871,0.134657553],[0.100225671,0.135029071],[0.100251589,0.135400413],[0.100279743,0.135771582],[0.100310256,0.136142582],[0.100343248,0.136513415],[0.100378843,0.136884085],[0.100417163,0.137254595],[0.100458332,0.137624948],[0.100502473,0.137995147],[0.10054971,0.138365195],[0.100600166,0.138735094],[0.100653962,0.139104848],[0.10071122,0.139474459],[0.100772059,0.13984393],[0.100836597,0.140213263],[0.100904951,0.140582461],[0.100977234,0.140951527],[0.101053559,0.141320462],[0.101134037,0.141689269],[0.101218773,0.142057951],[0.101307873,0.14242651],[0.101401438,0.142794948],[0.101499567,0.143163267],[0.101602355,0.143531469],[0.101709894,0.143899556],[0.101822272,0.144267531],[0.101939576,0.144635395],[0.102061887,0.14500315],[0.102189281,0.145370799],[0.102321835,0.145738342],[0.102459617,0.146105783],[0.102602694,0.146473122],[0.102751129,0.146840361],[0.102904981,0.147207502],[0.103064304,0.147574547],[0.10322915,0.147941498],[0.103399565,0.148308355],[0.103575592,0.148675121],[0.10375727,0.149041797],[0.103944635,0.149408384],[0.104137719,0.149774885],[0.104336548,0.150141299],[0.104541147,0.15050763],[0.104751536,0.150873878],[0.104967732,0.151240044],[0.105189748,0.151606131],[0.105417592,0.151972138],[0.105651272,0.152338068],[0.10589079,0.152703922],[0.106136144,0.1530697],[0.106387333,0.153435404],[0.106644347,0.153801036],[0.106907178,0.154166596],[0.107175811,0.154532086],[0.107450232,0.154897506],[0.107730421,0.155262858],[0.108016357,0.155628142],[0.108308016,0.155993361],[0.10860537,0.156358513],[0.108908392,0.156723602],[0.109217048,0.157088627],[0.109531306,0.15745359],[0.109851129,0.157818492],[0.110176479,0.158183333],[0.110507317,0.158548114],[0.110843599,0.158912837],[0.111185282,0.159277501],[0.11153232,0.159642108],[0.111884667,0.160006659],[0.112242272,0.160371155],[0.112605085,0.160735596],[0.112973055,0.161099982],[0.113346128,0.161464316],[0.113724249,0.161828596],[0.114107363,0.162192825],[0.114495413,0.162557003],[0.11488834,0.16292113],[0.115286086,0.163285207],[0.115688592,0.163649235],[0.116095795,0.164013214],[0.116507635,0.164377145],[0.116924049,0.164741029],[0.117344975,0.165104866],[0.117770348,0.165468656],[0.118200106,0.1658324],[0.118634182,0.166196099],[0.119072513,0.166559752],[0.119515033,0.166923362],[0.119961675,0.167286927],[0.120412376,0.167650448],[0.120867067,0.168013926],[0.121325682,0.168377361],[0.121788156,0.168740754],[0.122254421,0.169104104],[0.122724411,0.169467412],[0.123198059,0.169830678],[0.123675299,0.170193904],[0.124156063,0.170557088],[0.124640285,0.17092023],[0.1251279,0.171283333],[0.12561884,0.171646394],[0.126113039,0.172009415],[0.126610433,0.172372396],[0.127110955,0.172735337],[0.127614539,0.173098237],[0.128121122,0.173461097],[0.128630638,0.173823917],[0.129143023,0.174186697],[0.129658212,0.174549437],[0.130176144,0.174912136],[0.130696754,0.175274796],[0.131219979,0.175637415],[0.131745758,0.175999993],[0.132274028,0.176362531],[0.132804729,0.176725027],[0.133337799,0.177087483],[0.133873178,0.177449897],[0.134410807,0.177812269],[0.134950626,0.1781746],[0.135492576,0.178536888],[0.136036599,0.178899133],[0.136582638,0.179261336],[0.137130636,0.179623494],[0.137680536,0.179985609],[0.138232282,0.180347679],[0.138785819,0.180709704],[0.139341092,0.181071684],[0.139898048,0.181433617],[0.140456633,0.181795503],[0.141016794,0.182157342],[0.141578479,0.182519133],[0.142141635,0.182880875],[0.142706214,0.183242567],[0.143272163,0.183604209],[0.143839433,0.183965799]]</script>
+    </section>
   </div>
 </main>
+<script type="module" src="trading.js"></script>
 
 <footer class="footer"><div class="footer-inner wrap"><strong>LacrimaeAware</strong><div class="footer-right"><a href="https://github.com/LacrimaeAware/modeling-and-inference">GitHub repository</a></div></div></footer>
 </body></html>

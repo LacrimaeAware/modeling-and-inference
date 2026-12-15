@@ -3,11 +3,15 @@
 
   <section class="research-chapter" id="color-discovery">
     <h1>Does pairing shapes help isolate color or stroke width?</h1>
-    <p>Each batch contains the same four shapes in four colors and three stroke widths. One model compared pairs of the same shape. The other compared different shapes using the same images and the same color and width changes. Each model fitted six directions to the pixel differences.</p>
-    <p>On fresh images, the same-shape model aligned more closely with the red versus non-red color difference in <strong>13 of 20 batches</strong>. Average alignment was <strong>0.795 versus 0.742</strong>, on a scale from 0 to 1. For thick versus thin strokes, it scored higher in <strong>14 of 20 batches</strong>, averaging <strong>0.687 versus 0.629</strong>.</p>
+    <p>Two models learned the same color and stroke changes. One saw pairs of the same shape. The other saw the changes across different shapes.</p>
+    <p>On new images, matching the shapes helped in 13 of 20 batches for color and 14 of 20 for line width.</p>
     <figure><img src="../assets/shape-pair-alignment.svg" alt="Same-shape pairing scored higher for color in 13 of 20 batches and for stroke width in 14 of 20." width="1200" height="500"><figcaption>Each dot compares the two pairing methods on one held-out batch. Diamonds mark the means. Positive values favor same-shape pairing.</figcaption></figure>
+    <details class="method-details"><summary>How pairing and training affected the comparison</summary>
+    <p>Each batch contained four shapes, four colors and three stroke widths. Each model fitted six directions to the pixel differences. Average alignment with red versus non-red was 0.795 for matching shapes and 0.742 for different shapes. For thick versus thin strokes, it was 0.687 and 0.629 respectively.</p>
     <p>Five different-shape fits reached the iteration limit. With ten times as many iterations, the mean advantage of same-shape pairing narrowed from 0.053 to 0.036 for color and stayed near 0.058 for width.</p>
     <p class="copy-note" id="cross-class"><a href="../methods.html#color-discovery">Pairing, scoring and ungrouped-image comparison</a> · <a href="../methods.html#shape-transfer">Which changes carried over to a held-out shape?</a></p>
+  <p class="copy-note"><a href="../data/shape-pair-alignment.csv">Download the batch scores</a></p>
+    </details>
   </section>
 
   <section class="research-chapter" id="within-class">
@@ -21,18 +25,31 @@
       <tr><th scope="row">Independent</th><td>93.2%</td><td>87.4%</td><td>−5.8 pts</td></tr></tbody>
     </table></div>
     <p>On the correlated-blur task, logistic regression reached <strong>93.2%</strong>. Training it on both sharp and blurred versions of each training image raised accuracy to <strong>97.3%</strong>.</p>
-    <p>The <a href="../index.html#representations">overview uses a different protocol</a> with stronger blur and a different way to choose the directions. The nearest-mean classifier again improved under label-linked blur, from 55.2% to 73.1%. Learning a weight for the directions instead of removing them gave 54.3%. Regularized linear discriminant analysis reached 75.2%.</p>
+    <details class="method-details" id="stronger-blur"><summary>What changed with stronger blur?</summary>
+      <p>A separate test used stronger blur and a different way of choosing the directions. Removing selected directions again helped only when training blur was linked to the label.</p>
+      <div class="experiment geometry-experiment">
+      <div class="experiment-heading"><strong>Accuracy on held-out 3s, 5s and 8s</strong><span class="small-label">Ten image splits</span></div>
+      <table class="digit-results"><thead><tr><th scope="col">Classification rule</th><th scope="col">Class-linked training blur</th><th scope="col">Independent training blur</th></tr></thead><tbody>
+        <tr><th scope="row">Leave directions unchanged</th><td>55.2%</td><td>87.4%</td></tr>
+        <tr><th scope="row">Weight by class variation</th><td>54.3%</td><td>86.8%</td></tr>
+        <tr><th scope="row">Remove selected directions</th><td>73.1%</td><td>82.8%</td></tr>
+        <tr><th scope="row">Regularized linear discriminant analysis</th><td>75.2%</td><td>93.3%</td></tr>
+      </tbody></table>
+      <p class="fineprint">The first three rules classify an image by the nearest average digit after the indicated change. Blur is independent of the digit in both test conditions.</p>
+    </div>
+    </details>
     <figure><img src="../assets/within-class-geometry.svg" alt="Held-out images of a 3, a 5 and an 8, each moved along the same direction of variation." width="1050" height="960"><figcaption>The first direction of variation, fitted across the three training classes. Each row shows a held-out image shifted by −1.5, 0 and +1.5 training standard deviations along that direction. Pixels are clipped for display.</figcaption></figure>
-    <p class="copy-note"><a href="../methods.html#classification">Classifier accuracy and the two blur protocols →</a></p>
-    <h3>Does a thicker stroke move every digit in the same direction?</h3>
+    <p class="copy-note"><a href="../methods.html#classification">Both blur protocols</a> · <a href="../data/classification.json">Digit predictions</a></p>
+    <details class="method-details"><summary>Does a thicker stroke affect every digit the same way?</summary>
     <p>A separate test measured the change in an image encoder’s coordinates as a handwritten digit was thickened or slanted. A single average change fitted on nine MNIST images predicted the change on three held-out images about as well as predicting zero change. Across the two edits and three pretrained encoders, the squared prediction error was 0.985 to 1.022 times the error of predicting zero.</p>
     <p>Letting the prediction depend on the starting image cut the thickness error ratio to 0.499–0.716. For slant, the ratios remained above 1 for all three encoders. This comparison uses only three test images. <a href="../methods.html#digit-edits">Edit sizes, encoders and errors</a>.</p>
+  </details>
   </section>
 
   <section class="research-chapter" id="shortcut">
     <h1>Can a shortcut change the prediction on its own?</h1>
-    <p>Imagine a classifier that sees a watermark on 90% of positive examples and 10% of negatives. Can adding the watermark alone make a negative example look positive?</p>
-    <p>This simulation represents the watermark as a known direction in a vector of 30 numbers. The classifier is logistic regression. Each test starts with correctly classified negatives that lack the shortcut. For each case, one copy gets the class feature and another gets the shortcut.</p>
+    <p>In a simulated dataset, 90% of positive examples and 10% of negatives carry a cue like a watermark. Can adding the cue alone make a negative example look positive?</p>
+    <p>Take each correctly classified negative without the cue. Add the true class feature to one copy and the cue to another.</p>
     <figure class="paired-study">
       <h3>How often did a negative prediction turn positive?</h3>
       <!--shortcut-comparison-->
@@ -40,10 +57,13 @@
     </figure>
     <p>With the strongest class signal the shortcut flipped about 3% of predictions. With the weakest it flipped about 58%. Even at equal strength the model responded more often to the class feature. The result depends on what the classifier learned and how far each case lies from its decision boundary.</p>
     <details class="method-details"><summary>What counts as a flip, and why can the denominator change?</summary>
-      <p>The score of a logistic classifier is <em>w · x + b</em>. Adding a feature vector <em>v</em> shifts the score by <em>w · v</em>. For example, a score of −0.4 becomes positive after a shift of 0.6, while −0.9 stays negative. Only the first prediction flips.</p>
+      <p>The simulation represents the cue as a direction in a vector of 30 numbers. The score of a logistic classifier is <em>w · x + b</em>. Adding a feature vector <em>v</em> shifts the score by <em>w · v</em>. For example, a score of −0.4 becomes positive after a shift of 0.6, while −0.9 stays negative. Only the first prediction flips.</p>
       <p>Each run has 400 samples per class, with odd indices for training and even indices for testing. The two edits use exactly the same test cases within a fit. At another signal strength the refitted classifier may get different cases right. Each seed contributes one rate per edit per strength. These are synthetic vectors with known features, so the test cannot discover which cues a real image classifier uses.</p>
     </details>
-    <div class="reading-links"><a href="../data/shortcut-flips.csv" download>Counts by seed · CSV</a><a href="../scripts/shortcut_test.py" download>Rerun the simulation · Python</a><a href="../provenance.html">Data and scope</a></div>
+<details class="method-details"><summary>Data and Python simulation</summary>
+<div class="reading-links"><a href="../data/shortcut-flips.csv" download>Counts by seed · CSV</a><a href="../scripts/shortcut_test.py" download>Rerun the simulation · Python</a><a href="../provenance.html">Data and scope</a></div>
+</details>
+
   </section>
 
   <section class="research-chapter" id="encoder">
@@ -107,6 +127,5 @@
     </details>
   </section>
 
-  <div class="reading-links"><a href="../data/brightness-transfer.csv">Brightness results</a><a href="../data/shape-pair-alignment.csv">Shape-pair results</a><a href="../data/classification.json">Digit predictions</a></div>
-  <div class="note-nav"><a href="gene-networks.html">← Gene-network recovery</a><a href="../methods.html#representations">Methods &amp; data →</a></div>
+
 </main>

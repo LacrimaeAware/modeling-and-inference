@@ -1,10 +1,10 @@
 # Modeling and Inference
 
-Change a cell’s input, reverse the order of observations or inspect brightness errors one pixel at a time.
+Compare signals in a cell, reverse the order of observations, inspect individual pixels or vary a trading rule’s uncertainty.
 
-**[Explore the experiments](https://lacrimaeaware.github.io/modeling-and-inference/)** · [Interactive brightness map](https://lacrimaeaware.github.io/modeling-and-inference/studies/image-representations.html#encoder) · [Methods and data](https://lacrimaeaware.github.io/modeling-and-inference/methods.html)
+**[Explore the experiments](https://lacrimaeaware.github.io/modeling-and-inference/)**
 
-[![Measured brightness errors in a reconstructed triangle, with links to simulations, networks and image studies](site/assets/portfolio-preview.jpg)](https://lacrimaeaware.github.io/modeling-and-inference/)
+[![One hundred simulated trials for two input schedules under the same feedback mechanism](site/assets/portfolio-preview.jpg)](https://lacrimaeaware.github.io/modeling-and-inference/)
 
 | Experiment | Question | Explore |
 | --- | --- | --- |

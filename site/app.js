@@ -187,8 +187,29 @@ function compareDirections() {
 }
 compareDirections();
 
+function trialSelection() {
+  const chart = document.querySelector('.trial-plot');
+  if (!chart) return;
+  const mechanism = document.getElementById('true-mechanism');
+  function update() {
+    const counts = [];
+    for (const column of chart.querySelectorAll('.trial-column')) {
+      const hits = Number(mechanism.value === 'M2' ? column.dataset.mrna : column.dataset.protein);
+      counts.push(hits);
+      column.querySelector('span').firstChild.textContent = hits + ' ';
+      column.querySelectorAll('circle').forEach((dot,i) =>
+        dot.setAttribute('class', i < hits ? 'hit' : 'miss'));
+    }
+    document.getElementById('pulse-gap').textContent =
+      'Three pulses led to ' + (counts[1] - counts[0]) + ' more correct choices per 100 trials.';
+  }
+  update();
+  mechanism.addEventListener('change', update);
+}
+trialSelection();
+
 function inputDesign(data){
-  if(!$('#pulse-chart'))return;
+  if(!$('.pulse-experiment #pulse-chart'))return;
   let protocol='three_pulses';
   const names={M2:'mRNA production',M3:'protein production'};
   function draw(){
@@ -235,7 +256,7 @@ function inputDesign(data){
   $('#true-mechanism').addEventListener('change',draw);new ResizeObserver(draw).observe($('#pulse-chart'));draw();
 }
 
-if ($('#pulse-chart, #benchmark-chart, #image-seed, #rate-charts')) fetch(base+'assets/study-data.json').then(r=>{if(!r.ok)throw Error('Study data unavailable');return r.json();}).then(d=>{rates(d.model);recovery(d.network);brightness(d.brightness);benchmarks(d.benchmarks);inputDesign(d.inputDesign);}).catch(()=>{
+if ($('.pulse-experiment #pulse-chart, #benchmark-chart, #image-seed, #rate-charts')) fetch(base+'assets/study-data.json').then(r=>{if(!r.ok)throw Error('Study data unavailable');return r.json();}).then(d=>{rates(d.model);recovery(d.network);brightness(d.brightness);benchmarks(d.benchmarks);inputDesign(d.inputDesign);}).catch(()=>{
   $$('.experiment button, .experiment input, .experiment select').forEach(x=>x.disabled=true);
   const p=document.createElement('p');p.className='copy-note';p.textContent='Interactive data could not load. Reload the page to retry, or read the saved figures and notes below.';$('main').prepend(p);
 });
