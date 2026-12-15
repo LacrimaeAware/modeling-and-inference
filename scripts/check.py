@@ -182,3 +182,38 @@ for p in (ROOT/'data').glob('*.json'):
 assert not errors,'\n'.join(errors)
 print(f'{len(pages)} HTML pages: local links, anchors, image descriptions and identity checks passed.')
 print(f"{len(manifest['files'])} data files match their recorded fingerprints.")
+
+# Independently integrate the clipped decision on each side of its breakpoints.
+from math import exp, pi
+from scipy.integrate import quad
+
+trading = (OUT/'studies/trading-costs.html').read_text(encoding='utf-8')
+assert (OUT/'scripts/trading_costs.py').read_bytes() == (ROOT/'scripts/trading_costs.py').read_bytes()
+points = json.loads(trading.split('id="cost-points">')[1].split('</script>')[0])
+assert len(points) == 251
+for step, expected in enumerate(points):
+    sd = step / 1000
+    def integrand(z, random):
+        estimate = 0.1 + sd * z
+        p = min(1, max(0, estimate)) if random else float(estimate > 0.5)
+        return max(0.1*(1-p), 0.9*p) * exp(-z*z/2) / sqrt(2*pi)
+    cuts = [u/sd for u in (-0.1, 0, 0.4, 0.9) if sd and abs(u/sd)<12]
+    direct = [quad(integrand, -12, 12, args=(random,), points=cuts, epsabs=1e-12)[0]
+              for random in (False, True)]
+    np.testing.assert_allclose(expected, direct, rtol=0, atol=6e-10)
+scores = defaultdict(dict)
+for row in records('trading-regret.csv'):
+    pair = float(row['fixed']), float(row['randomized'])
+    scores[row['scenario']][row['seed']] = pair
+assert len(scores)==4 and all(len(v)==240 for v in scores.values())
+wins = []
+for group, pairs in scores.items():
+    fixed, randomized = np.array(list(pairs.values())).T * 1000
+    change = randomized - fixed
+    if change.mean() < 0:
+        wins.append(group)
+    half = 1.96*change.std(ddof=1)/sqrt(len(change))
+    assert f'<td>{fixed.mean():.3f}</td><td>{randomized.mean():.3f}</td>' in trading
+    assert f'<td>{change.mean():+.3f}</td><td>{change.mean()-half:+.3f} to {change.mean()+half:+.3f}</td>' in trading
+assert wins == ['independent_cost']
+print('Verified 502 Gaussian expectations by integration and 960 paired simulations against their displayed summaries.')

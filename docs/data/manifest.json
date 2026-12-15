@@ -116,6 +116,10 @@
     {
       "file": "shortcut-flips.csv",
       "sha256": "308fed6e29e206e1a8a8ee9ff8aa834bd061cd262cd44f4e4345d1e7413c54e2"
+    },
+    {
+      "file": "trading-regret.csv",
+      "sha256": "2c2be35212101ae70ec15bcb0f57eab629dccc31e1a20e459c522462f2f33c76"
     }
   ]
 }

@@ -30,6 +30,10 @@
       <svg viewBox="0 0 85 58" fill="none" stroke-width="3" aria-hidden="true"><path stroke="#126c98" d="M4 41 23 9 42 41Z"/><rect x="30" y="19" width="30" height="30" stroke="#bd531d"/><circle cx="63" cy="24" r="17" stroke="#126c98"/></svg>
       <span><b>Image features</b><small>Test what a classifier learns</small></span>
     </a>
+    <a href="#trading">
+      <svg viewBox="0 0 85 58" fill="none" stroke-width="3" aria-hidden="true"><path stroke="#126c98" stroke-dasharray="6 4" d="M2 43C55 43 64 41 83 19"/><path stroke="#bd531d" d="M2 50C34 23 49 19 83 5"/><circle cx="54" cy="40" r="4" fill="#126c98"/><circle cx="54" cy="17" r="4" fill="#bd531d"/></svg>
+      <span><b>Trading costs</b><small>Vary the estimation noise</small></span>
+    </a>
   </nav>
   <div class="overview-panels">
   <section class="study wrap" id="rates">
@@ -91,5 +95,14 @@
     </div>
   </section>
 
+  <section class="study wrap" id="trading">
+    <div class="study-copy">
+      <h2>Can uncertainty change the better choice?</h2>
+      <p>When trading costs are uncertain, randomizing between two rules can reduce the worst shortfall from the better rule. Noise in the payoff estimate can erase that advantage.</p>
+      <a class="text-link" href="studies/trading-costs.html">Move the noise slider</a>
+      <a class="text-link" href="studies/trading-costs.html#simulations">Compare six rules across 960 trials</a>
+    </div>
+    <div class="experiment"><!--trading-preview--></div>
+  </section>
   </div>
 </main>

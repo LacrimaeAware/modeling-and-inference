@@ -14,6 +14,7 @@ Change a cell’s input, reverse the order of observations or inspect brightness
 | Classifier shortcuts | Can a feature associated with the label flip the prediction on its own? | [Compare the two edits](https://lacrimaeaware.github.io/modeling-and-inference/studies/image-representations.html#shortcut) |
 | Image variation | Can a classifier ignore misleading blur? | [Shape pairs and blurred digits](https://lacrimaeaware.github.io/modeling-and-inference/studies/image-representations.html) |
 | Autoencoder | Should you adjust brightness before or after decoding? | [Inspect nine pixel maps](https://lacrimaeaware.github.io/modeling-and-inference/studies/image-representations.html#encoder) |
+| Trading costs | How much noise reverses a choice between two rules? | [Change the payoff uncertainty](https://lacrimaeaware.github.io/modeling-and-inference/studies/trading-costs.html) |
 
 [Methods, data and references](https://lacrimaeaware.github.io/modeling-and-inference/methods.html) · [Data sources](PROVENANCE.md) · [Build locally](DEVELOPMENT.md)
 

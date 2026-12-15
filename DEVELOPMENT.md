@@ -15,6 +15,8 @@ Open http://127.0.0.1:4181/. The generator creates figures and interactive examp
 
 The synthetic shortcut test is self-contained. With NumPy, scikit-learn and threadpoolctl installed, run `python scripts/shortcut_test.py` to print the 150 rows of counts. The saved file is `data/shortcut-flips.csv`. The comparison figures use the archived CSV files directly at build time.
 
+Run `python scripts/trading_costs.py` to compute the two-rule example and the four paired simulation summaries from `data/trading-regret.csv`. The study plots the Gaussian expectations over 251 noise levels. The separate simulation summary uses the archived scores.
+
 The presentation is plain HTML, CSS and JavaScript. Author pages in `site/`, figures in `scripts/generate.py`, and the repository front page in `README.md`. The generated `dist/` directory is ignored by Git. `python scripts/build.py --pages` also prepares `docs/` for GitHub Pages on the main branch.
 
 Mathematics is typeset at build time with KaTeX 0.18.7, bundled in

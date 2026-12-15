@@ -25,5 +25,6 @@ The figures use recorded simulation results, benchmark scores and saved image ou
 | geometry-examples.npz | Seed 0 arrays for held-out images of digits 3, 5 and 8, moved along training covariance directions. All three digit classes are present in fitting. |
 | shape-actions.json | Ten-seed controlled brightness and color-rotation experiments. Fit on circles/squares; evaluate on triangles/crosses, including three-step composition. |
 | shape-action-examples.npz | Seed 0 shape outputs: a fitted 30° color rule applied three times, alongside three additions of the average pixel change. Error maps share one absolute scale and use unclipped arrays. |
+| trading-regret.csv | Paired maximum regrets per scenario and seed from 960 synthetic test paths, with the same six rules available to both selectors. Each score uses conditional mean payoffs and nine base costs, taking the worst shortfall after averaging over the rule draw. These corrected runs reused the initial seeds. The archive includes scores and summary code, without the path generator. |
 
 [File checksums](data/manifest.json) · [Build instructions](DEVELOPMENT.md)
