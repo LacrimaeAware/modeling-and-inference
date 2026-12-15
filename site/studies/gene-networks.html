@@ -1,5 +1,6 @@
-<main class="note" id="main">
-  <a class="back" href="../index.html#networks">← Back to the studies</a>
+<main class="note study-page" id="main">
+  <nav class="chapter-nav" aria-label="Chapters"><a href="#ranking">Ranking genes</a><a href="#time-order">Time reversal</a><a href="#shared-signal">Shared signals</a><a href="#clusters">Gene clusters</a></nav>
+  <section class="research-chapter" id="ranking">
   <h1>Can a model tell which gene influences the other?</h1>
   <p class="standfirst">On simulated networks, the model favored the correct direction for 86% of one-way connections on DREAM4 and 53% on BoolODE, averaged across datasets. <a href="#time-order">Reversing the observations</a> changed those scores by very different amounts.</p>
 
@@ -12,7 +13,9 @@
   </div>
   <p>On DREAM4, centering each gene and scaling it to unit standard deviation raised the linear model’s mean average precision from 0.370 to 0.584, moving it above the lagged random forest (0.536). On BoolODE the same change raised its score from 0.408 to 0.531, moving it above lagged LASSO (0.448).</p>
   <p>The standardized fit improved on the raw fit in all five DREAM4 networks and in 15 of the 18 BoolODE datasets. The three exceptions were replicates of the same network structure.</p>
-  <h2 id="time-order">What changes when time runs backward?</h2>
+  </section>
+  <section class="research-chapter" id="time-order">
+  <h1>What changes when time runs backward?</h1>
   <p>Reverse the observations in each pair, refit the model and check against the same network. On DREAM4, direction accuracy fell from <strong>86% to 31%</strong>. On BoolODE it barely changed, from <strong>53% to 52%</strong>. Why the difference?</p>
   <p>DREAM4 follows one system through time. BoolODE uses different cells ordered along an inferred progression called pseudotime. Of 35,970 adjacent cell pairs, 18,993 had equal pseudotime. Swapping two tied cells reverses no measured time interval.</p>
   <figure class="paired-study" id="direction-details">
@@ -36,7 +39,9 @@
   </table></div>
   <p>What if both directions between two genes get the same score? Replacing the two forward-fit scores with their mean lowered average precision in all 18 BoolODE datasets. The mean fell to 0.446, compared with 0.531 for the original scores and 0.504 when the observation pairs were read backward.</p>
   <p class="copy-note"><a href="../data/benchmark-time-direction.csv">Forward and backward fits by dataset</a> · <a href="../methods.html#direction">How direction was scored</a></p>
-  <h2>Removing a shared signal</h2>
+  </section>
+  <section class="research-chapter" id="shared-signal">
+  <h1>Removing a shared signal</h1>
   <p>The simulation adds one shared pattern of activity to the response of a known network. Removing the largest component tests whether a method can recover direct connections when this pattern obscures them. The grid varies the strength of the shared pattern and the amount of noise separately.</p>
   <div class="experiment network-experiment">
     <div class="experiment-heading"><strong>Connection rankings</strong><span class="small-label">100 simulated genes</span></div>
@@ -51,13 +56,17 @@
   <p>In 30 simulated linear systems with all 40 genes observed and no measurement noise, the recorded mean recovery score reached 1.000. Adding measurement noise reduced recovery in these controls, especially when genes used different measurement units. When genes are unobserved, an apparent connection can instead summarize an indirect path through a missing gene.</p>
   <h2>Measured response consistency</h2>
   <p>In measured RPE1 cells from <a href="https://doi.org/10.1016/j.cell.2022.05.013">Replogle et al. (2022)</a>, each half of the data gave a ranking of gene pairs. The two rankings agreed more closely for raw responses (Spearman correlation 0.345) than after modular response analysis (0.115). This measures repeatability across one split. Direct-edge accuracy would require an independent reference network.</p>
-  <h2 id="clusters">Do gene clusters agree better after removing a shared signal?</h2>
+  </section>
+  <section class="research-chapter" id="clusters">
+  <h1>Do gene clusters agree better after removing a shared signal?</h1>
   <p>On one split of the RPE1 cells, agreement fell from <strong>0.546 to 0.423</strong> on average after removing a shared pattern associated with the cell cycle. Removal helped in only <strong>5 of 15</strong> clustering settings.</p>
+  <!--cluster-plot-->
   <p>Each half of the data gives a response profile for each of 651 perturbed genes. Clustering groups genes with similar responses. The adjusted Rand index checks whether pairs of genes stay together or apart across the two groupings. A score of 1 means identical groupings and 0 is the expected agreement under random assignment with fixed group sizes.</p>
   <details class="method-details"><summary>What do the 15 settings measure?</summary>
     <p>Each half was clustered with k-means using 4, 6 or 8 clusters and five random seeds per cluster count. Both halves used the same direction estimated from the full data for the removal step. These are 15 choices on one split. Repeating the split and learning the direction separately in each half would test how well this finding generalizes.</p>
     <p>The available <a href="../data/cluster-agreement.csv">summary CSV</a> preserves the means and the fraction of settings that improved. It cannot tell us which cluster counts improved or establish biological correctness.</p>
   </details>
+  </section>
   <div class="reading-links"><a href="../data/network-grid.csv">Full simulation grid · CSV</a><a href="../data/benchmark-dream4.csv">DREAM4 results · CSV</a><a href="../data/benchmark-boolode.csv">BoolODE results · CSV</a><a href="../data/benchmark-operator-scaling.csv">Expression scaling by dataset · CSV</a></div>
   <div class="note-nav"><a href="hidden-rates.html">← Hidden rates</a><a href="image-representations.html">Next: image representations →</a></div>
 </main>

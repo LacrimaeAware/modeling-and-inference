@@ -7,7 +7,8 @@ import re
 import sys
 import markdown
 import subprocess
-from study_comparisons import flips, directions
+from pixel_comparison import comparison
+from study_comparisons import flips, directions, cluster_plot
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'site'
@@ -16,6 +17,8 @@ OUT.mkdir(exist_ok=True)
 for path in SITE.iterdir():
     if path.is_file() and path.suffix!='.html': shutil.copyfile(path,OUT/path.name)
 shutil.copytree(SITE/'assets',OUT/'assets',dirs_exist_ok=True)
+maps=comparison(ROOT/'data', OUT/'assets/study-data.json')
+(OUT/'assets/brightness-pixels.json').write_text(json.dumps(maps,separators=(',',':'),allow_nan=False),encoding='utf-8')
 shutil.copytree(SITE/'vendor',OUT/'vendor',dirs_exist_ok=True)
 shutil.copytree(ROOT/'data',OUT/'data',dirs_exist_ok=True)
 (OUT/'scripts').mkdir(exist_ok=True)
@@ -42,6 +45,7 @@ def typeset(content):
 
 def wrap(content,title,base):
     content=typeset(content)
+    pixel_style = '<link rel="stylesheet" href="../pixels.css">' if 'id="pixel-report"' in content else ''
     # Headline line breaks are hidden on phones; keep the words separated.
     content=re.sub(r'<br>(?=\S)', '<br> ', content)
     # Scientific figures can be opened at their original size on narrow screens.
@@ -51,9 +55,9 @@ def wrap(content,title,base):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Experiments with biological models, gene networks and image representations, with interactive figures and results.">
 <meta name="color-scheme" content="light"><title>{html.escape(title)}</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23252e30'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Georgia' font-size='29' fill='%23f5f3ec'%3Em%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="{base}vendor/katex/katex.min.css"><link rel="stylesheet" href="{base}style.css"><script type="module" src="{base}app.js"></script></head>
+<link rel="stylesheet" href="{base}vendor/katex/katex.min.css"><link rel="stylesheet" href="{base}style.css"><link rel="stylesheet" href="{base}journal.css">{pixel_style}<script type="module" src="{base}app.js"></script><script type="module" src="{base}journal.js"></script></head>
 <body data-base="{base}"><a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="mast-inner wrap"><a class="brand" href="{base}index.html"><span class="brand-mark" aria-hidden="true">m</span>Modeling and Inference</a><nav aria-label="Main navigation"><a href="{base}index.html#rates">Experiments</a><a href="{base}methods.html">Methods & data</a></nav></div></header>
+<header class="mast"><div class="mast-inner wrap"><a class="brand" href="{base}index.html"><svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7 14 2l12 5-12 5zM2 14l12 5 12-5M2 21l12 5 12-5" stroke-width="1.7"/></svg>Modeling &amp; Inference</a><nav aria-label="Main navigation"><a href="{base}index.html#experiments">Experiments</a><a href="{base}methods.html">Methods & data</a></nav></div></header>
 {content}
 <footer class="footer"><div class="footer-inner wrap"><strong>LacrimaeAware</strong><div class="footer-right"><a href="https://github.com/LacrimaeAware/modeling-and-inference">GitHub repository</a></div></div></footer>
 </body></html>'''
@@ -71,6 +75,7 @@ for path in (SITE/'studies').glob('*.html'):
     content=path.read_text(encoding='utf-8')
     content=content.replace('<!--shortcut-comparison-->',flips())
     content=content.replace('<!--direction-comparison-->',directions())
+    content=content.replace('<!--cluster-plot-->',cluster_plot())
     content=content.replace('<!--pulse-comparison-->',pulse)
     (OUT/'studies'/path.name).write_text(wrap(content,titles[path.name],'../'),encoding='utf-8')
 for source,target,title in [('README.md','readme.html','GitHub README'),('PROVENANCE.md','provenance.html','Data sources'),('DEVELOPMENT.md','development.html','Build the portfolio')]:

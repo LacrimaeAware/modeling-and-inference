@@ -11,6 +11,17 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
+def cluster_plot():
+    row, = rows("cluster-agreement.csv")
+    parts = ['<figure class="agreement-plot"><figcaption>Mean adjusted Rand index on the same split</figcaption>']
+    for title, key in (("Original responses", "repro_raw_mean"), ("Shared signal removed", "repro_res_mean")):
+        value = float(row[key])
+        parts.append(f'<div><span>{title}</span><span class="agreement-track" aria-hidden="true">'
+                     f'<i style="width:{value:.4%}"></i></span><b>{value:.3f}</b></div>')
+    parts.append('<small>Bars run from 0 (chance agreement) to 1 (identical groupings).</small></figure>')
+    return "".join(parts)
+
+
 def comparison(a, b, names, pairs):
     """Values and the plot use a common 0 to 100% scale."""
     out = [f'<table class="pair-chart"><thead><tr><th scope="col">{names}</th>'

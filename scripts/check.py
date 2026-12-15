@@ -66,6 +66,12 @@ assert re.findall(r'<strong>([^<]+)</strong>',section)==[
 for group in (results['below_range'], inside, results['above_range']):
     assert f'<td>{group[0]:.3f}</td><td>{group[2]} of {group[3]}</td>' in section
 
+pixels=json.loads((OUT/'assets/brightness-pixels.json').read_text())
+assert len(pixels['samples']) == 9 and len(pixels['points']) == 36
+for i, expected in enumerate([(9,9),(18,7),(9,7)]):
+    group = [p for p in pixels['points'] if p['group']==i]
+    assert (len(group),sum(point['delta']>0 for point in group)) == expected
+
 # The gallery uses nine saved examples, separate from the larger transfer test.
 for run in data['brightness']:
     with np.load(OUT/'data'/f"brightness-seed-{run['seed']}.npz") as images:
@@ -74,6 +80,10 @@ for run in data['brightness']:
             target = images['ratio_target'][i]
             assert isclose(sample['scaledMse'], np.mean((scaled-target)**2))
             assert isclose(sample['exampleMse'], np.mean((images['ratio_prediction'][i]-target)**2))
+            sample_map = pixels['samples'][3*run['seed']+i]
+            for field, array in [('pixel',scaled),('code',images['ratio_prediction'][i])]:
+                error = np.mean((array-target)**2,axis=2).ravel()
+                np.testing.assert_allclose(sample_map[field],error,rtol=1e-6,atol=1e-12)
             expected = np.round(np.clip(scaled, 0, 1) * 255).astype(np.uint8)
             with Image.open(OUT/'assets'/sample['images']['ratio_scaled']) as display:
                 assert np.array_equal(expected, np.asarray(display))

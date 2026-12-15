@@ -2,22 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Experiments with biological models, gene networks and image representations, with interactive figures and results.">
 <meta name="color-scheme" content="light"><title>Image representations · Modeling and Inference</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23252e30'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Georgia' font-size='29' fill='%23f5f3ec'%3Em%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script type="module" src="../app.js"></script></head>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journal.css"><link rel="stylesheet" href="../pixels.css"><script type="module" src="../app.js"></script><script type="module" src="../journal.js"></script></head>
 <body data-base="../"><a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="mast-inner wrap"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">m</span>Modeling and Inference</a><nav aria-label="Main navigation"><a href="../index.html#rates">Experiments</a><a href="../methods.html">Methods & data</a></nav></div></header>
+<header class="mast"><div class="mast-inner wrap"><a class="brand" href="../index.html"><svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7 14 2l12 5-12 5zM2 14l12 5 12-5M2 21l12 5 12-5" stroke-width="1.7"/></svg>Modeling &amp; Inference</a><nav aria-label="Main navigation"><a href="../index.html#experiments">Experiments</a><a href="../methods.html">Methods & data</a></nav></div></header>
 <main class="note study-page" id="main">
-  <a class="back" href="../index.html#representations">← Back to the studies</a>
-  <h1>Which features does a model use?</h1>
-  <p class="standfirst">A classifier can learn that blur predicts a digit. An autoencoder can predict a brightness change but still reconstruct the wrong pixels. These tests measure which changes in an input affect a prediction.</p>
-  <nav class="chapter-nav" aria-label="Sections in this study">
-    <a href="#color-discovery"><strong>Pair shapes</strong><small>Separate color from stroke width</small></a>
-    <a href="#within-class"><strong>Blur digits</strong><small>Break a training correlation</small></a>
-    <a href="#shortcut"><strong>Add a shortcut</strong><small>Count prediction flips</small></a>
-    <a href="#encoder"><strong>Edit brightness</strong><small>Compare two reconstructions</small></a>
-  </nav>
+  <nav class="chapter-nav" aria-label="Chapters"><a href="#color-discovery">Shape pairs</a><a href="#within-class">Digit blur</a><a href="#shortcut">Class shortcuts</a><a href="#encoder">Brightness</a></nav>
 
   <section class="research-chapter" id="color-discovery">
-    <header class="chapter-heading"><h2>Does pairing shapes help isolate color or stroke width?</h2></header>
+    <h1>Does pairing shapes help isolate color or stroke width?</h1>
     <p>Each batch contains the same four shapes in four colors and three stroke widths. One model compared pairs of the same shape. The other compared different shapes using the same images and the same color and width changes. Each model fitted six directions to the pixel differences.</p>
     <p>On fresh images, the same-shape model aligned more closely with the red versus non-red color difference in <strong>13 of 20 batches</strong>. Average alignment was <strong>0.795 versus 0.742</strong>, on a scale from 0 to 1. For thick versus thin strokes, it scored higher in <strong>14 of 20 batches</strong>, averaging <strong>0.687 versus 0.629</strong>.</p>
     <figure><a href="../assets/shape-pair-alignment.svg" title="Open full-size figure"><img src="../assets/shape-pair-alignment.svg" alt="Same-shape pairing scored higher for color in 13 of 20 batches and for stroke width in 14 of 20." width="1200" height="500"></a><figcaption>Each dot compares the two pairing methods on one held-out batch. Diamonds mark the means. Positive values favor same-shape pairing.</figcaption></figure>
@@ -26,7 +18,7 @@
   </section>
 
   <section class="research-chapter" id="within-class">
-    <header class="chapter-heading"><h2>When does removing variation help classify digits?</h2></header>
+    <h1>When does removing variation help classify digits?</h1>
     <p>In one training condition, the chance of blur was 90% for a 3 and 10% for a 5 or an 8. In the other, it was 50% for every digit. Both tests used the 50% rule. A classifier that relied on blur during training would lose that cue at test time.</p>
     <p>Each image was assigned to the nearest average digit. Removing eight directions of variation within classes helped when blur predicted the training label and hurt when it did not. This reversal held in all ten splits, which reuse some images.</p>
     <div class="table-scroll"><table class="blur-test">
@@ -45,7 +37,7 @@
   </section>
 
   <section class="research-chapter" id="shortcut">
-    <header class="chapter-heading"><h2>Can a shortcut change the prediction on its own?</h2></header>
+    <h1>Can a shortcut change the prediction on its own?</h1>
     <p>Imagine a classifier that sees a watermark on 90% of positive examples and 10% of negatives. Can adding the watermark alone make a negative example look positive?</p>
     <p>This simulation represents the watermark as a known direction in a vector of 30 numbers. The classifier is logistic regression. Each test starts with correctly classified negatives that lack the shortcut. For each case, one copy gets the class feature and another gets the shortcut.</p>
     <figure class="paired-study">
@@ -62,8 +54,32 @@
   </section>
 
   <section class="research-chapter" id="encoder">
-    <header class="chapter-heading"><h2>Should you brighten an image before or after decoding?</h2></header>
-    <p>An autoencoder compresses each shape into 32 numbers. A rule for scaling these numbers predicted how the code changed with brightness. Yet outside the training range, scaling the decoded pixels gave lower image error in <a href="#pixel-errors">16 of 18 conditions</a>.</p>
+    <div id="pixel-report">
+<header><h1>Where should you change brightness?</h1>
+<p>An autoencoder turns an image into 32 numbers. Should you brighten the image by editing the code or the decoded pixels?</p></header>
+<figure><p id="map-fallback" class="source-note">See the <a href="#original-images">archived reconstructions</a> and <a href="#pixel-errors">error tables</a> below.</p>
+<div class="pixel-experiment" hidden><div class="picture">
+<div class="pixel-legend"><span class="blue"><span class="key"></span>Code edit closer</span><span class="orange"><span class="key"></span>Pixel edit closer</span></div>
+<div id="map" class="map" tabindex="0" role="group" aria-label="Pixel error map. Move the pointer, tap a pixel or use arrow keys to inspect it."><canvas id="large" width="768" height="768"></canvas><span id="point" hidden></span></div>
+<div class="readout" id="readout" aria-live="polite">Tap, hover or use the arrow keys to inspect one pixel.</div></div>
+<div class="controls"><div class="choose">Choose an example</div><div id="gallery" class="gallery" role="group" aria-label="Nine example images from three trained models"></div>
+<div class="range"><label for="contrast">Color contrast</label><input id="contrast" type="range" min="1" max="12" value="5"><button id="reset">Reset</button></div>
+<div id="comparison" aria-live="polite"></div></div></div>
+<figcaption class="caption" id="map-caption" hidden><b>Which edit wins at each pixel?</b><span>Each colored square compares two predictions with the same target, an image made 1.5 times as bright. Darker colors show larger differences in squared error. Nearly white pixels are close calls.</span></figcaption></figure>
+<div class="paper"><article><h2>Nine pictures, one answer</h2><p>In each example above, changing the code gives a lower average error. Orange pixels show where adjusting the decoded image worked better. <a href="#original-images">Compare the original reconstructions</a>.</p>
+<p>There is a catch. Every example starts at intensity 0.4 and ends at 0.6. Both values are inside the range the autoencoder saw during training. What happens when the target is unusually dim or bright?</p></article>
+<aside>The comparison assumes only the code is available. The first method scales the code around a fitted center and decodes it. The second decodes the original code first, then multiplies each pixel by the brightness ratio.</aside></div>
+<section id="results" class="points"><h2>Outside the training range, the result flips</h2>
+<p style="max-width:66ch">Across 96 held-out images per condition, the pixel edit had lower average error in <strong id="outside">16 of 18</strong> conditions outside the training range. Each point in the comparison represents one model, one starting intensity and one multiplier.</p>
+<div class="axis" hidden><span class="blue">Code edit better</span><span class="orange">Pixel edit better</span></div><div id="rows"></div>
+<div id="detail" class="datum" aria-live="polite"></div>
+<div class="caption" id="dot-caption" hidden><b>Change in mean squared error</b><span>Zero means a tie. A value of +20% means that editing the code caused 20% more error than editing the pixels. Select a point for the underlying measurements. The horizontal scale uses a signed square root to enlarge small differences around zero. Vertical spacing separates nearby points.</span></div></section>
+<div class="paper"><article><h2>What the comparison tells us</h2><p>Predicting how a representation changes and reconstructing an image are different tasks. A small error in the code can still move the decoded pixels far from their target.</p><p>For a choice about image quality, compare the finished images directly. Here the simpler pixel adjustment is especially useful for dim targets, where it wins every comparison.</p></article>
+<aside>The same images and models appear in multiple conditions. The 36 points describe these experiments. They are correlated observations.</aside></div>
+<details><summary>How the maps and error ratios are calculated</summary><p>For each 32 × 32 image, the map compares squared error averaged over the red, green and blue values of each pixel. Color intensity follows the square root of the absolute error difference, with saturation controlled by the slider. Color contrast has no effect on the measurements. Errors use the original arrays before display clipping.</p><p>The plot uses 100 × (code edit error ÷ pixel edit error − 1) for each of two starting intensities, six multipliers and three trained encoders. The training range includes 0.4 and 1.0. Each point compares the fitted affine rule with scaling the unedited reconstruction.</p></details>
+
+</div>
+    <details class="supplement" id="original-images"><summary>View the original images and reconstructions</summary>
     <div class="experiment image-experiment brightness-gallery">
       <div class="experiment-heading"><strong>Two ways to make an image 1.5× brighter</strong><span class="small-label">32 × 32 pixels</span></div>
       <div class="image-toolbar"><label for="image-seed">Model run<select id="image-seed"><option value="0">Run 1</option><option value="1">Run 2</option><option value="2">Run 3</option></select></label><div class="example-select" role="group" aria-label="Image example"><button data-example="0" aria-pressed="true">1</button><button data-example="1" aria-pressed="false">2</button><button data-example="2" aria-pressed="false">3</button></div><button id="cycle-images" class="subtle-button" aria-pressed="false">Cycle images</button></div>
@@ -76,6 +92,8 @@
       <p class="experiment-verdict" id="image-verdict" aria-live="polite">Compare the last two images with the target.</p>
       <p class="fineprint">Compare each reconstruction with the target. Lower mean squared error (MSE) is better. All nine examples stay inside the training range, moving from 0.4 to 0.6. Errors use the original arrays before clipping for display.</p>
     </div>
+    </details>
+    <details class="supplement" id="transfer-method"><summary>Review the fitted rule and all error tables</summary>
     <h3>Does the rule transfer to other images and multipliers?</h3>
     <div class="formula-card"><p class="eyebrow">A scaling rule around a learned center</p><div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>r</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>c</mi><mo>+</mo><msup><mi>r</mi><mi>α</mi></msup><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T_r(z)=c+r^{\alpha}(z-c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0037em;">α</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span></div><dl class="symbol-key"><div><dt>z</dt><dd>Encoded image</dd></div><div><dt>r</dt><dd>Brightness multiplier</dd></div><div><dt>c, α</dt><dd>Center and exponent fitted from pairs</dd></div></dl></div>
     <p>Nine configurations supplied the 1.5× fitting pairs. Each of three trained encoders saw 96 new configurations at two starting intensities and six multipliers. Scaling around a fitted center predicted the encoded change more accurately than adding a common offset in all 36 conditions. <a href="../methods.html#brightness">How the rule was fitted and scored</a>.</p>
@@ -93,9 +111,10 @@
       <p>Giving each condition equal weight gives mean ratios of <strong>0.989</strong> inside the training range and <strong>1.173</strong> outside. Averaging errors first and then dividing gives <strong>0.989</strong> and <strong>1.055</strong>. This second calculation gives more weight to conditions where scaling the reconstruction produced larger errors.</p>
     </details>
     <p>Download the <a href="../scripts/brightness_summary.py" download>Python script</a> and <a href="../data/brightness-transfer.csv" download>measurements</a> into one folder. Run <code>python brightness_summary.py</code> there to summarize saved errors without retraining.</p>
+    </details>
   </section>
 
-  <div class="reading-links"><a href="../data/shape-pair-alignment.csv">Shape-pair results</a><a href="../data/classification.json">Digit predictions</a></div>
+  <div class="reading-links"><a href="../data/brightness-transfer.csv">Brightness results</a><a href="../data/shape-pair-alignment.csv">Shape-pair results</a><a href="../data/classification.json">Digit predictions</a></div>
   <div class="note-nav"><a href="gene-networks.html">← Gene-network recovery</a><a href="../methods.html#representations">Methods &amp; data →</a></div>
 </main>
 
